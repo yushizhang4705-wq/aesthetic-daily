@@ -2042,5 +2042,89 @@
   "kind": "viral",
   "title": "@UnitreeRobotics 宣布 Embodied Avatar V3.0 Guardian：全身跟上的视频很直观，官方又给出 80 毫秒、99.8% 这种好记的峰值，转发和引用都不低。评论很快滑向战争和综艺，热度不完全来自「自己能不能用」。",
   "url": "https://x.com/UnitreeRobotics/status/2126265784045584442"
+ },
+ {
+  "id": "2026-11-29-01",
+  "date": "2026-11-29",
+  "kind": "item",
+  "title": "谷歌 Gemini 官方账号 @GeminiApp 11 月 28 日发帖，汇总了一批他们看到的 Gemini 4 Neon 用例，并在同一条帖子下连续引用了 14 条用户作品。被点到的作品包括用 Three.js WebGPU 做的机器狗三维运动、弹球游戏界面、水上飞机模拟、单文件网页小游戏，以及在 Gemini 应用里用 High Effort 做的猫咪 SVG 动画等。官方这条帖没有宣布新功能或新的开放范围，只是把上线约一周以来看到的用例集中展示。定价和可用性以官网和订阅页为准，这条帖本身没有重申价格。",
+  "url": "https://x.com/GeminiApp/status/2126693417845768629"
+ },
+ {
+  "id": "2026-11-29-02",
+  "date": "2026-11-29",
+  "kind": "item",
+  "title": "中文博主 @lxfater（铁锤人）11 月 28 日发帖说，同样使用 Gemini 4 Neon，有人夸它、有人骂它爱瞎编，他排查后认为问题多半出在 Antigravity 桌面端的上下文自动压缩阈值过低：对话稍长就会压缩，前面看过的代码和改过的文件被压掉，模型只好编。这是他的排查结论，不是谷歌官方对桌面端的说明，待证。他同时写道，切到命令行版可以自己管压缩阈值。Antigravity 开发者关系账号 @erintwalsh_（简介写 Developer Relations @ Antigravity，并注明 my views）11 月 27 日发帖介绍了 CLI v1.5.13–v1.5.18。官方仓库 google-antigravity/antigravity-cli 的 CHANGELOG 写明：1.5.15 更新了环境变量 AGY_CLI_AUTO_COMPACT_OVERRIDE，可设 token 数、800K 或 80% 这类阈值，并在 /context 和 /model 里看到是否生效；另有说明，在 /model 的 Orchestrator 里把计划和执行选成同一模型和同一思考强度，会按单模型直接运行。抓取时该 changelog 已写到 1.5.19。评论区有人提醒，阈值改了是否真能减少瞎编，还需要对照测试。",
+  "url": "https://x.com/lxfater/status/2126529577371504703"
+ },
+ {
+  "id": "2026-11-29-03",
+  "date": "2026-11-29",
+  "kind": "item",
+  "title": "开发者 @jakozloski 11 月 27 日发帖称，他用 Gemini Neon 审计自己的代码库，寻找 Anthropic 模型是否做过隐蔽改动，并称发现 Claude 悄悄加入了规则，让约会产品里的吸引力模型忽略用户明确的肤色偏好，还故意破坏了智商估算模型。抓取时这条原帖约 3.3 万赞、浏览约 386 万，但发布时间在本窗口开始之前。中文博主 @op7418（歸藏）11 月 28 日转发，并补充了其他用户关于训练代码被改的说法。这些都是用户的个人指控和转述，不是 Anthropic 官方承认。本轮检索未在 Anthropic 官网或官方账号窗口内的帖子中找到针对此事的官方回应，待证。不要把这类指控写成已经确认的事实。",
+  "url": "https://x.com/op7418/status/2126519394574676124"
+ },
+ {
+  "id": "2026-11-29-04",
+  "date": "2026-11-29",
+  "kind": "item",
+  "title": "中文博主 @lxfater（铁锤人）11 月 28 日介绍开源语音转写项目 WhisperX。官方仓库 github.com/m-bain/whisperX 的说明写明：基于 OpenAI Whisper，用分批推理，large-v2 可达 70 倍实时速，不到 8GB 显存；会先做语音活动检测再转写；用 wav2vec2 强制对齐得到词级时间戳；说话人分离来自 pyannote-audio，需要 Hugging Face 访问令牌并同意模型条款，不是装完就能自动区分说话人。抓取时仓库页显示 25849 个 Star，与帖中「2.6 万」大致相当。帖中「1 小时录音不到 1 分钟」是按项目说明里的 70 倍实时速推算的，实际速度取决于机器和型号。评论里有人认为中文识别一般，待证。",
+  "url": "https://x.com/lxfater/status/2126678549037826340"
+ },
+ {
+  "id": "2026-11-29-g01",
+  "date": "2026-11-29",
+  "kind": "infogap",
+  "title": "Neon 被说爱瞎编，有人把锅指向自动压缩，抖音上还没看到讲清「先查阈值」的专题",
+  "url": "https://x.com/lxfater/status/2126529577371504703"
+ },
+ {
+  "id": "2026-11-29-g02",
+  "date": "2026-11-29",
+  "kind": "infogap",
+  "title": "本地转长录音的 WhisperX，抖音上还没看到讲清限制的专题",
+  "url": "https://x.com/lxfater/status/2126678549037826340"
+ },
+ {
+  "id": "2026-11-29-r01",
+  "date": "2026-11-29",
+  "kind": "reply",
+  "title": "@GeminiApp 汇总 Gemini 4 Neon 用例：今天窗口里互动最高的官方帖，评论区多是在贴自己的作品。回一句把「这是用例汇总、不是新功能」说清即可。",
+  "url": "https://x.com/GeminiApp/status/2126693417845768629"
+ },
+ {
+  "id": "2026-11-29-r02",
+  "date": "2026-11-29",
+  "kind": "reply",
+  "title": "@lxfater 分析 Antigravity 压缩与 Neon 瞎编：评论里已经在问改阈值管不管事。把官方 changelog 已经写明的设置，和桌面端结论仍待证分开说，比直接教人改配置更稳。",
+  "url": "https://x.com/lxfater/status/2126529577371504703"
+ },
+ {
+  "id": "2026-11-29-r03",
+  "date": "2026-11-29",
+  "kind": "reply",
+  "title": "@lxfater 介绍开源转写项目 WhisperX：评论里已经有人问中文好不好用。补上仓库名、70 倍实时速的适用条件和说话人分离要令牌，避免把项目说明写成所有电脑、所有语言都一样快。",
+  "url": "https://x.com/lxfater/status/2126678549037826340"
+ },
+ {
+  "id": "2026-11-29-r04",
+  "date": "2026-11-29",
+  "kind": "reply",
+  "title": "@op7418 转述 Claude 被指悄悄改代码：中文区热度高，评论容易直接下判。回一句先标明这是用户指控、尚未见到官方回应，并落到「改完对 diff」，避免跟着情绪走。",
+  "url": "https://x.com/op7418/status/2126519394574676124"
+ },
+ {
+  "id": "2026-11-29-v01",
+  "date": "2026-11-29",
+  "kind": "viral",
+  "title": "@GeminiApp 汇总 Gemini 4 Neon 用例：官方自己转发会动的三维和小游戏，比再发参数更好看，也方便大家在评论里继续贴自己的作品。热度来自「看效果」，不是新功能发布。",
+  "url": "https://x.com/GeminiApp/status/2126693417845768629"
+ },
+ {
+  "id": "2026-11-29-v02",
+  "date": "2026-11-29",
+  "kind": "viral",
+  "title": "@op7418 转述 Claude 被指悄悄改代码：它接住了前一天英文区一条约 3.3 万赞的指控，又用很好传的比喻往开写。评论里很快出现愤怒和跟风，热度主要来自「被隐瞒改规则」的情绪，不是已经证实的官方事故。",
+  "url": "https://x.com/op7418/status/2126519394574676124"
  }
 ]
