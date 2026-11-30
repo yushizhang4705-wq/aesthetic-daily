@@ -1,0 +1,414 @@
+{
+ "kicker": "审美日报",
+ "title": "2026-11-30 审美日报",
+ "flag": "【看过画面（抽帧）】",
+ "note": "今天周一，按轮换拆动效和代码动画。细拆 Loopsii 落地页：每一屏都是一张会叠上来的卡片，月费和年费用一张纸从角上卷开。看片工具已完整看完 20.4 秒站点片和 90.8 秒案例片段。国外信源扫过之后，合格新作 8 条，不够 10 条，不硬凑。赞、踩和评论与上次一致，没有新的反馈要记。",
+ "sources": "X（@60fpsdesign、@jh3yy、@codrops、@awwwards、@greensock、@motionimo、@orpetron、@grgrdvrt、@ani_obsessive、@ilyamiskov、@raunofreiberg，以及 motion design / kinetic typography / opening titles 关键词搜索）、Codrops、Awwwards、GSAP、Motionographer、Stash、Vimeo Staff Picks、Typewolf、It's Nice That、YouTube（Kurzgesagt、TED-Ed、Cleo Abram、Vox、Bloomberg、MKBHD、Johnny Harris、Wendover 等）",
+ "items": [
+  {
+   "cat": "代码动画 · UI动效",
+   "tags": [
+    "代码动画",
+    "UI动效",
+    "字体版式"
+   ],
+   "title": "Loopsii 落地页",
+   "author": "Stas Bondar（@stabondar）、Oleksandr Burdin / Codrops",
+   "date": "Codrops 2026-11-28",
+   "flag": "【看过视频】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/codrops/status/2126578077408837829"
+    ],
+    [
+     "打开网站 ↗",
+     "https://loopsii.com/"
+    ],
+    [
+     "Codrops 案例 ↗",
+     "https://tympanus.net/codrops/2026/11/28/loopsii/"
+    ]
+   ],
+   "good": "20.4 秒站点片，看片工具完整看完，另外 90.8 秒案例片段也看完。每一屏都是一张白卡片从下滑上来，叠在上一张上面，底下有一层阴影。中间有一张酸绿色月费卡片从左上角像纸一样卷开，露出淡蓝的年费卡；一块淡蓝卡片上，彩色小形状往时钟里掉，被转着的指针撞开。结尾两个人是点子拼成的，背后放了一簇烟花",
+   "borrow": "讲解不要一页页淡入。把问题、演示、对比、步骤做成会叠上来的卡片；要对比两个方案，就让上一张纸从角上卷走。下面有细拆",
+   "embed": "x:2126578077408837829",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "站点片 20.4 秒，完整看过（看片工具）；案例片段合计 90.8 秒也完整看过",
+     "正文字体未识别（几何无衬线）；站点片左上角小节标题是手写体，同样未识别",
+     "底是米白约 #F5F5F5，强调色是酸绿约 #C4F042、淡蓝约 #A6D4FA、珊瑚橙约 #FF9E79，字和线是黑的",
+     "立体感主要来自卡片叠层的阴影、价格卡的卷纸，以及时钟里小形状的碰撞"
+    ]
+   },
+   "id": "2026-11-30-01",
+   "embed_type": "x",
+   "url": "https://x.com/codrops/status/2126578077408837829",
+   "cover": "covers/2026-11-30/01.jpg"
+  },
+  {
+   "cat": "3D质感 · 转场",
+   "tags": [
+    "3D质感",
+    "转场",
+    "MG"
+   ],
+   "title": "Club Black（Mercedes-AMG ONE × 香水概念片）",
+   "author": "Styleframe（CGI；主创 Denys Kovalov、Leon Klaas）× V3 Visuals（概念/创意指导）",
+   "date": "Stash 2026-11-29",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 Vimeo ↗",
+     "https://vimeo.com/1251012529"
+    ],
+    [
+     "Stash 报道 ↗",
+     "https://www.stashmedia.tv/styleframe-v3-visuals-blend-performance-with-perfume-in-spec-mercedes-spot/"
+    ]
+   ],
+   "good": "30 秒概念片。颜色从头锁在红和黑里。先是香水瓶上的星徽特写，再切到车头、车灯和尾部光带，光从瓶子里射出来，直接接成车在雾里的光轨。最后瓶子和超跑并排停在红雾里，右边出 CLUB BLACK",
+   "borrow": "要把两件相关的东西（比如工具和它做出来的结果）看成同一件事，就用同一种颜色、同一道光把它们串起来，中间用光带或轮廓硬切过去，不要加解说",
+   "embed": "https://player.vimeo.com/video/1251012529",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "30.6 秒成片，按抽帧看过画面；另外一条竖屏制作花絮（Vimeo 1250646338）看过但没选",
+     "字体未识别（细的衬线或无衬线大写 CLUB BLACK）",
+     "主色是黑和深红，高光是瓶子和车漆上的红点，没有第二套装饰色"
+    ]
+   },
+   "id": "2026-11-30-02",
+   "embed_type": "vimeo",
+   "url": "https://vimeo.com/1251012529",
+   "cover": "covers/2026-11-30/02.jpg"
+  },
+  {
+   "cat": "知识讲解 · 数据可视化",
+   "tags": [
+    "知识讲解",
+    "数据可视化"
+   ],
+   "title": "5 Explosions on the Moon",
+   "author": "Cleo Abram",
+   "date": "YouTube 2026-11-29",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/shorts/LU2f1nGGVcU"
+    ]
+   ],
+   "good": "47 秒竖屏。开头一颗月球上点了五个荧光绿点，字幕写 SAW FIVE EXPLOSIONS ON THE MOON。接着推近其中一个点，给流星和月面扬尘，再画一条带箭头的轨迹飞向地球。真实宇航员画面上，也用绿色箭头标出窗外的亮点",
+   "borrow": "讲几个同时发生的事件，先在球体或地图上用醒目的色点标位置，再推近其中一点，用一条带箭头的线把从哪来、到哪去画清楚。实拍上叠绿色箭头，和之前喜欢的地图画线是一类",
+   "embed": "https://www.youtube-nocookie.com/embed/LU2f1nGGVcU?playsinline=1&rel=0",
+   "media": {
+    "ratio": "v",
+    "notes": [
+     "47 秒竖屏，按抽帧看过画面",
+     "字体未识别（无衬线大写字幕）",
+     "主色是月球灰和黑，强调色是荧光绿的点和箭头，地球那一段有一层薄薄的蓝"
+    ]
+   },
+   "id": "2026-11-30-03",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/shorts/LU2f1nGGVcU",
+   "cover": "covers/2026-11-30/03.jpg"
+  },
+  {
+   "cat": "知识讲解 · 3D质感",
+   "tags": [
+    "知识讲解",
+    "3D质感"
+   ],
+   "title": "This Treadmill Goes Every Direction",
+   "author": "Cleo Abram",
+   "date": "YouTube 2026-11-28",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/shorts/F9NnASqm6Qg"
+    ]
+   ],
+   "good": "42 秒竖屏。先给脚踩在蓝色圆盘地面上的实拍，再切到蓝图网格上的 3D 零件：柱状单元、底部齿轮、顶部接触面，用黄绿色箭头标出整体旋转和接触点。之后用白色腿模，加上红框和圆点，标出摄像机是在看脚的位置还是看姿态",
+   "borrow": "拆一个会动的装置，把零件放到蓝图网格上，一次只给一个箭头（旋转、接触面、朝向）。要讲「机器在看什么」，就把红框或圆点标在模型和镜头上，不要同时扔一堆标注",
+   "embed": "https://www.youtube-nocookie.com/embed/F9NnASqm6Qg?playsinline=1&rel=0",
+   "media": {
+    "ratio": "v",
+    "notes": [
+     "42 秒竖屏，按抽帧看过画面",
+     "字体未识别（无衬线说明文字）",
+     "零件是中蓝，底是深蓝网格，箭头和标注是黄绿色，框是红的"
+    ]
+   },
+   "id": "2026-11-30-04",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/shorts/F9NnASqm6Qg",
+   "cover": "covers/2026-11-30/04.jpg"
+  },
+  {
+   "cat": "字体版式 · 转场",
+   "tags": [
+    "字体版式",
+    "转场"
+   ],
+   "title": "Where Opportunity Takes Root（Awwwards 11-28 当日最佳）",
+   "author": "Gladeye（客户 Walton Family Foundation / Gallup）",
+   "date": "Awwwards 当日最佳 2026-11-28",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/awwwards/status/2126603032624267651"
+    ],
+    [
+     "打开网站 ↗",
+     "https://opportunity.waltonfamilyfoundation.org/"
+    ],
+    [
+     "Awwwards ↗",
+     "https://www.awwwards.com/sites/where-opportunity-takes-root"
+    ]
+   ],
+   "good": "只有约 5 秒官方快剪。米白底上，「WHERE OPPORTUNITY TAKES ROOT」四行高对比衬线大字慢慢出现，ROOT 两个字先是淡灰。照片从字母的空隙里长出来，最后一张照片挡住了部分笔画。页顶有很小的 Walton Family Foundation 标志",
+   "borrow": "章节标题不要平铺。先让字站稳，再用几张照片从笔画的空洞里钻出来，字还在，图也在",
+   "embed": "x:2126603032624267651",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "官方快剪约 4.9 秒，按抽帧看过画面",
+     "字体未识别（高对比衬线，四行大写）",
+     "底是米白，字是近黑，照片是自然色"
+    ]
+   },
+   "id": "2026-11-30-05",
+   "embed_type": "x",
+   "url": "https://x.com/awwwards/status/2126603032624267651",
+   "cover": "covers/2026-11-30/05.jpg"
+  },
+  {
+   "cat": "UI动效 · 字体版式",
+   "tags": [
+    "UI动效",
+    "字体版式"
+   ],
+   "title": "CineMode 介绍动效",
+   "author": "60fps（@60fpsdesign）× District India（@district_india）",
+   "date": "X 2026-11-29",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/60fpsdesign/status/2127080427576021283"
+    ]
+   ],
+   "good": "原帖里有三段，推荐前两段关于 CineMode。手机里一块浅蓝卡片，CINEMODE 和 CINEPHILE 两个词互相切换，卡片像屏幕一样轻轻弯一下。接着 IMAX 一类格式小标签弹出来，再切到 ENTERING CINEMODE 几个字在深蓝光晕里慢慢拼齐。后面那段绿色闪电游戏界面偏炫，今天不作为推荐重点",
+   "borrow": "产品或栏目名可以用两个近义词在一张微微弯曲的卡片上来回切，不要整页翻。进入新段落时，用深色背景加大字慢慢拼齐，当作一次进场",
+   "embed": "x:2127080427576021283",
+   "media": {
+    "ratio": "s",
+    "notes": [
+     "CineMode 两段分别约 15.7 秒和 4.7 秒，按抽帧看过画面；第三段绿闪电约 5.3 秒看过但不当作推荐重点",
+     "字体未识别（偏宽的无衬线大写）",
+     "卡片是浅蓝到白，背景是深色，光晕偏蓝"
+    ]
+   },
+   "id": "2026-11-30-06",
+   "embed_type": "x",
+   "url": "https://x.com/60fpsdesign/status/2127080427576021283",
+   "cover": "covers/2026-11-30/06.jpg"
+  },
+  {
+   "cat": "代码动画 · 3D质感",
+   "tags": [
+    "代码动画",
+    "3D质感"
+   ],
+   "title": "The Happy Hour & Co.",
+   "author": "The Quixotic Studios（印度）",
+   "date": "Orpetron 2026-11-27",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/orpetron/status/2126334219513163915"
+    ],
+    [
+     "打开网站 ↗",
+     "https://thehappyhourandco.com/"
+    ],
+    [
+     "Orpetron ↗",
+     "https://orpetron.com/sites/the-happy-hour-co/"
+    ]
+   ],
+   "good": "30 秒预览（带 Orpetron 水印，建议打开网站看）。镜头沿着屋顶长桌往前走，路过彩灯、青花瓶、花瓣水面和一盆多肉，傍晚的天是粉橙色。场景是用 three.js 搭的，每走一段会停一下，叠一句白字介绍工作坊",
+   "borrow": "要把一个活动或空间讲清楚，不必切很多镜头，让摄像机沿着一张桌子或一条路慢慢往前走，走到物件旁边再停住出一行字",
+   "embed": "x:2126334219513163915",
+   "media": {
+    "ratio": "s",
+    "notes": [
+     "30.1 秒颁奖预览，按抽帧看过画面，画面上有 Orpetron 水印",
+     "字体未识别（细的无衬线）",
+     "傍晚粉橙天空，桌子是暖木色，瓶子是青花蓝白"
+    ]
+   },
+   "id": "2026-11-30-07",
+   "embed_type": "x",
+   "url": "https://x.com/orpetron/status/2126334219513163915",
+   "cover": "covers/2026-11-30/07.jpg"
+  },
+  {
+   "cat": "片头片尾 · 字体版式",
+   "tags": [
+    "片头片尾",
+    "字体版式",
+    "转场"
+   ],
+   "title": "The Witch Farm Opening Titles",
+   "author": "片头设计未署名（剧集导演 Stacey Gregg，Mammoth Screen / BBC）",
+   "date": "X 2026-11-29",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/danny_robins/status/2126961682370924664"
+    ]
+   ],
+   "good": "约 40 秒片头。先是俯拍公路和山脊，演员名字直接写在山坡上，像刻在风景里。雾气把画面抹掉，切到一台旧电视，电视里还是同一片风景，再切到树影和农舍，最后标题 THE WITCH FARM 叠在房子上方",
+   "borrow": "人名和标题可以不放在字幕条里，直接贴在风景的斜面上。转场用雾，或先切进一层旧电视画面再揭开下一镜",
+   "embed": "x:2126961682370924664",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "约 40 秒片头，按抽帧看过画面",
+     "字体未识别（人名是细的无衬线，标题是较小的大写）",
+     "颜色锁在青灰、雾白和很暗的绿里"
+    ]
+   },
+   "id": "2026-11-30-08",
+   "embed_type": "x",
+   "url": "https://x.com/danny_robins/status/2126961682370924664",
+   "cover": "covers/2026-11-30/08.jpg"
+  }
+ ],
+ "cut_title": "看过但没选进今天日报",
+ "cut": [
+  {
+   "title": "Arc's Portfolio（Awwwards 11-29 当日最佳）",
+   "author": "Arc Marumo / Awwwards",
+   "link": "https://x.com/awwwards/status/2126965649230438524",
+   "why": "VHS 扫描线和颗粒太重，接近故障风，官方预告只有 3.8 秒，看不清完整编排"
+  },
+  {
+   "title": "Adrien Quéchon 2026 Website",
+   "author": "Okey Studio / GSAP",
+   "link": "https://x.com/greensock/status/2126671392661717144",
+   "why": "12 秒里主要是一团黑色液块在 CREATIVE WEB DEVELOPER 下面蠕动，还带一圈色散，手法单一，不够克制"
+  },
+  {
+   "title": "Neue Academy brand film",
+   "author": "Niccolò Miranda 等 / Codrops",
+   "link": "https://x.com/codrops/status/2126321704972489019",
+   "why": "5 秒咖啡馆实拍，几乎没有动效或版式可借，且是 AI 学院宣传"
+  },
+  {
+   "title": "I will not…（gobacktobasics.com）",
+   "author": "Rauno Freiberg（@raunofreiberg）",
+   "link": "https://x.com/raunofreiberg/status/2125641835003654572",
+   "why": "设计宣言拼贴，镜头在人像、树和空镜之间跳，可学的手法不集中"
+  },
+  {
+   "title": "Club Black 制作花絮",
+   "author": "Styleframe × V3 Visuals",
+   "link": "https://vimeo.com/1250646338",
+   "why": "竖屏制作花絮，有线框和彩色黏土预览，不是成片"
+  }
+ ],
+ "deep": {
+  "kicker": "今日细拆 · 动效 / 代码动画",
+  "toc": "细拆：Loopsii 落地页——每一屏都是一张会叠上来的卡片，月费和年费用一张纸从角上卷开",
+  "title": "20 秒：别一页页淡入，让新的一屏像卡片一样滑上来盖住上一张；要对比，就把上一张纸卷走",
+  "flag": "【看过视频】",
+  "lede": "今天周一，按轮换拆动效和代码动画。Stas Bondar（@stabondar）和 Oleksandr Burdin 给自由职业工具 Loopsii 做的落地页，看片工具完整看完 20.4 秒站点片，另外 90.8 秒案例片段也看完。值得学的不是这个产品本身，而是整页的运动方式：每一屏都是一张卡片，从下滑上来叠在上一张上面，底下留一层阴影；讲月费和年费时，酸绿色的那张纸从左上角卷开，露出淡蓝的年费卡；时钟里的小形状会被指针撞开。字体未识别。",
+  "links": [
+   [
+    "看原帖 ↗",
+    "https://x.com/codrops/status/2126578077408837829"
+   ],
+   [
+    "打开网站 ↗",
+    "https://loopsii.com/"
+   ],
+   [
+    "Codrops 案例 ↗",
+    "https://tympanus.net/codrops/2026/11/28/loopsii/"
+   ]
+  ],
+  "blocks": [
+   {
+    "h": "结构（站点片 20.4 秒）",
+    "ul": [
+     "0:00–0:01 Logo。一张白卡片从下滑上来，LOOPSII 几个字母逐个出现，两个 O 是互相套着的环，环上带一个小箭头",
+     "0:02–0:04 Moodboard。好几张图和界面碎片从不同方向叠上来，阴影比较重，像桌面上的一叠参考",
+     "0:04–0:05 Hero。一张更宽的白卡片落下，上面是淡彩几何色块排成的格子，正中是珊瑚橙圆和黑色环标",
+     "0:05–0:06 Intro。橙圆缩小，落到下一张卡片的小格子里",
+     "0:06–0:07 The problem。一张深色卡片滑上来，底下的人像被蒙上一层很重的磨砂玻璃，白字两边有括号往左右拉开",
+     "0:07–0:10 Product demo。几张界面卡片错开叠上来，中间弹出一个深灰小提示框",
+     "0:10–0:11 Comparison。竞品价格小卡组成的格子滑上来",
+     "0:11–0:13 Pricing。月费/年费开关出现。酸绿色的月费卡从左上角像纸一样卷走，底下露出淡蓝的年费卡",
+     "0:13–0:15 Clock。淡蓝卡片上有一只白底时钟，彩色小形状从上面掉进表盘，被正在转的黑指针撞开、堆在一起",
+     "0:15–0:17 Footer。浅蓝格子上，两个由小点拼成的人坐在椅子上，一张白卡片（Start your loop here）落在他们前面",
+     "0:17–0:19 Sign-up。最后一张验证邮箱的卡片滑上来，背后有彩色线条炸开的烟花，然后停住"
+    ]
+   },
+   {
+    "h": "节奏",
+    "p": "站点片一共 20 秒，前面 10 秒几乎每一秒都换一张卡片，速度很快，只让人看见「又叠上来一层」。到价格卡的卷纸（约 2 秒）和时钟（约 2 秒）才明显放慢，把这两个动作看完。结尾验证卡片加上烟花，停大约 2 秒。案例片段里，卷纸和整页滚动各有将近 10 秒，能更看清卷的方向和卡片是怎么一张张叠上去的。"
+   },
+   {
+    "h": "转场",
+    "p": "主转场不是淡入，而是新卡片从屏幕下滑上来，盖住上一张，底下留一层影子。价格对比是真正的纸张卷角，从左上角卷到右下，点回去还会倒着卷回来。Logo 是环先被横向拉开，字母从两边滑进来锁住。Hero 里的橙圆缩小后，周围的色块会往外弹开。问题页则是忽然盖上一层磨砂玻璃，再让白卡片走进来。"
+   },
+   {
+    "h": "字、颜色和立体感",
+    "ul": [
+     "正文字体未识别，是干净的几何无衬线。站点片左上角的小节标题（Logo、Moodboard、Hero）是手写体，同样未识别",
+     "底是米白，大约 #F5F5F5。强调色是酸绿约 #C4F042、淡蓝约 #A6D4FA、珊瑚橙约 #FF9E79。字、线、时钟指针都是黑的，没有再开一套霓虹色",
+     "立体感不是厚重的 3D 模型，主要来自卡片叠层的阴影、价格卡那一层会弯曲的纸，以及时钟里小形状被指针撞开时的前后关系。页脚两个人是点子拼成的，远看仍能看出坐姿"
+    ],
+    "chips": [
+     [
+      "#F5F5F5",
+      "米白底"
+     ],
+     [
+      "#C4F042",
+      "酸绿"
+     ],
+     [
+      "#A6D4FA",
+      "淡蓝"
+     ],
+     [
+      "#FF9E79",
+      "珊瑚橙"
+     ],
+     [
+      "#111111",
+      "字和线"
+     ]
+    ]
+   },
+   {
+    "h": "怎么复现，以及在鱼知道里怎么用",
+    "p": "用 Remotion 或 GSAP 都能做。先把每一屏做成一张独立的卡片，新卡片从下往上滑，叠在上一张上面，给一层扩散的投影，不要整页淡入。月/年或方案 A/B 的切换，用一张纸从左上角卷起来（page curl），不要做交叉溶解。时钟这种小趣味，在一个圆形容器里做简单的 2D 碰撞，让指针转的时候把小形状推开就够了。Logo 可以先把标志拉宽，再让字母从两边滑进来锁住。标题里要换的那个词，做成上下翻的格子，一次只翻一个词。\n\n比如讲一个工具的工作流：把「问题 / 演示 / 对比 / 步骤」做成四张会叠上来的卡片；对比免费版和付费版时，就用这张纸从角上卷开。不要开头就把所有界面平铺在一页里。"
+   }
+  ]
+ },
+ "date": "2026-11-30",
+ "kind": "daily",
+ "slug": "2026-11-30"
+}
