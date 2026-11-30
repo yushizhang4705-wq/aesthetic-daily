@@ -2126,5 +2126,96 @@
   "kind": "viral",
   "title": "@op7418 转述 Claude 被指悄悄改代码：它接住了前一天英文区一条约 3.3 万赞的指控，又用很好传的比喻往开写。评论里很快出现愤怒和跟风，热度主要来自「被隐瞒改规则」的情绪，不是已经证实的官方事故。",
   "url": "https://x.com/op7418/status/2126519394574676124"
+ },
+ {
+  "id": "2026-11-30-01",
+  "date": "2026-11-30",
+  "kind": "item",
+  "title": "中文博主 @turingou（郭宇）11 月 29 日发帖说，已经订阅 Google AI Ultra Plan 的人，账户每月赠送的 GCP 额度可以开一台台湾地区的 2 核 4GB（e2-medium）云主机，不必再额外付钱。抓取时这条帖约 1080 赞、1305 收藏。他配的图看起来像对话截图，评论区 @Helloleoli 提醒这不是谷歌官方说明页。谷歌官方订阅页和 AI Studio 说明（页面写更新于 2026 年 11 月 3 日）写明：Google AI Pro 每月 10 美元 Google Cloud credits，Ultra 5x 每月 40 美元，Ultra 20x 每月 100 美元，按月发放、可累积，每笔有效期 12 个月；Plus 没有这笔积分。要用这笔积分，需在 AI Studio 关联账单，预付账户先存至少 5 美元，之后优先扣积分。官方写的是可用于 Gemini API 以及其他合格的 Google Cloud 服务，并注明只发给个人谷歌账号的主订阅人，不含 Workspace 套餐。能否刚好覆盖他提到的那台台湾 e2-medium，取决于当时机器定价和账户里还剩多少积分，待证。不要把官方积分写成「官方直接送一台 VPS」。",
+  "url": "https://x.com/turingou/status/2126923237485613140"
+ },
+ {
+  "id": "2026-11-30-02",
+  "date": "2026-11-30",
+  "kind": "item",
+  "title": "AI 博主 @minchoi 11 月 29 日发帖说，Seedance 2.5 现在可以在 CapCut（@capcutapp）的 Video Studio 里做原生 4K 视频，单镜最长 30 秒，并可先以 480p 出样片，再用同一条生成 4K。他附了 10 组例子。CapCut 官网功能页写明：Seedance 2.5 可一次原生生成最长 30 秒的 4K，并可用免费每日积分开始；4K 输出属于 CapCut Pro 等付费能力。官网 FAQ 写的是该模型 2026 年 7 月 31 日先在 Dreamina 上线，随后向欧洲、亚洲、中东和南美的订阅用户滚动进入 CapCut，是否出现以所在地区产品内选项为准。国内即梦也已有 4K 和 480p 样片相关入口介绍，具体以软件里显示为准。评论区有人指出，CapCut 官网页强调的是原生单次生成 4K，「同一条 480p 样片直接升 4K」的细节未必写在官网文档里，待证。这不是 Seedance 2.5 今天才发布，重点是 4K 和样片这条工作流。",
+  "url": "https://x.com/minchoi/status/2127074843183194613"
+ },
+ {
+  "id": "2026-11-30-03",
+  "date": "2026-11-30",
+  "kind": "item",
+  "title": "中文博主 @frxiaobei 11 月 29 日介绍谷歌给 AI agent 读 Workspace 数据的新规矩。谷歌 Workspace Updates 2026 年 11 月 24 日的官方说明，以及开发者文档「Usage tiers and quotas」写明：从 2027 年 2 月 1 日起开始技术执行，AI agent 或类似访问工具要读取 Gmail、Drive、日历等 Workspace 数据，须走谷歌托管的 Workspace MCP 服务器或官方 Workspace CLI（gwscli），而不是直接调用 REST API；若仍直接调 REST，一律只按 Standard（基础）档额度计算，即使选了 Scaled（高档）也不例外。想要更高额度，需改走 MCP 或 CLI 并加入 Scaled 档。MCP 服务器现已正式可用，覆盖 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks 等，Standard 档为每项目每产品每天最多 5000 次请求，无需账单；Scaled 档计费从 2027 年 4 月 1 日起执行。同日生效的 Workspace AI Tools Addendum 还规定：向量嵌入、记忆索引等「Google Technical Information」不得存放超过 30 天；断开或撤销授权后，经这些工具取得的用户数据和这类派生信息都不能再留；也不得用于模型训练。这是官方条款，不是博主推测。",
+  "url": "https://x.com/frxiaobei/status/2126914098038477164"
+ },
+ {
+  "id": "2026-11-30-04",
+  "date": "2026-11-30",
+  "kind": "item",
+  "title": "中文博主 @shao__meng 11 月 29 日提醒用过 Character AI 的人：该公司计划拍卖平台和用户私聊记录。加州司法部 2026 年 11 月 24 日声明写明：加州司法部长 Rob Bonta 联合两党检察长，反对 Character.AI 在破产程序中出售平台，以及超过 2100 万个美国账户的私聊记录（其中超过 210 万个注册为未成年人）；拍卖定于 2026 年 12 月 1 日，标的还包括 IP 等元数据和平台给用户打的风险分；声明称买方不必遵守原隐私政策，用户也没有删除或退出保障。Character.AI 此前曾向用户表示不会为金钱对价出售个人信息。这是检察长一方的主张，法院尚未裁定。特拉华破产法院相关文件把出售听证会写在 12 月 3 日至 4 日。声明同页既写「42 名检察长」，后文又写「45 名」，具体人数以法院记录为准。此前迪士尼另购部分资产或许可，不要和这次拍卖混为一谈。",
+  "url": "https://x.com/shao__meng/status/2127031545051619390"
+ },
+ {
+  "id": "2026-11-30-g01",
+  "date": "2026-11-30",
+  "kind": "infogap",
+  "title": "Ultra 会员附带云积分，抖音上还没看到讲清「不是官方送 VPS」的专题",
+  "url": "https://x.com/turingou/status/2126923237485613140"
+ },
+ {
+  "id": "2026-11-30-g02",
+  "date": "2026-11-30",
+  "kind": "infogap",
+  "title": "Character AI 计划拍卖聊天记录，网页新闻已有，抖音上还没看到讲清「尚未裁定」的专题",
+  "url": "https://x.com/shao__meng/status/2127031545051619390"
+ },
+ {
+  "id": "2026-11-30-r01",
+  "date": "2026-11-30",
+  "kind": "reply",
+  "title": "@GoogleAIStudio 周末征集 Gemini 4 Neon 作品：今天窗口里互动最高的官方帖，评论区都在贴作品。回一句把「这是周末征集、不是新功能」说清即可。",
+  "url": "https://x.com/GoogleAIStudio/status/2127068635894030460"
+ },
+ {
+  "id": "2026-11-30-r02",
+  "date": "2026-11-30",
+  "kind": "reply",
+  "title": "@turingou 介绍 Ultra 订阅附带的 GCP 额度：收藏很高，评论里已经开始对官方积分和「送机器」的差别做补充。回一句补上官网数额和限制，避免以讹传讹。",
+  "url": "https://x.com/turingou/status/2126923237485613140"
+ },
+ {
+  "id": "2026-11-30-r03",
+  "date": "2026-11-30",
+  "kind": "reply",
+  "title": "@minchoi 介绍 CapCut 里 Seedance 2.5 出 4K：例子直观，评论在问样片能不能直接升 4K、要不要会员。适合补官网已写明的 30 秒 4K 和 Pro 付费范围。",
+  "url": "https://x.com/minchoi/status/2127074843183194613"
+ },
+ {
+  "id": "2026-11-30-r04",
+  "date": "2026-11-30",
+  "kind": "reply",
+  "title": "@shao__meng 转述加州司法部对 Character AI 拍卖的声明：原帖互动不高，但拍卖日临近，评论里已经出现担心和情绪。回一句强调这是检察长主张、尚未裁定，比顺着吓更稳。",
+  "url": "https://x.com/shao__meng/status/2127031545051619390"
+ },
+ {
+  "id": "2026-11-30-r05",
+  "date": "2026-11-30",
+  "kind": "reply",
+  "title": "@frxiaobei 介绍谷歌对 agent 读邮箱网盘的新规矩：评论在追问 30 天留存和改接入是否来得及。适合补官网的 2 月 1 日执行时间和附录原文要点。",
+  "url": "https://x.com/frxiaobei/status/2126914098038477164"
+ },
+ {
+  "id": "2026-11-30-v01",
+  "date": "2026-11-30",
+  "kind": "viral",
+  "title": "@GoogleAIStudio 周末征集 Gemini 4 Neon 作品：官方只问了一句「这个周末你用 Neon 做什么」，评论区就变成作品展。热度来自大家抢着贴成品，不是新功能发布。",
+  "url": "https://x.com/GoogleAIStudio/status/2127068635894030460"
+ },
+ {
+  "id": "2026-11-30-v02",
+  "date": "2026-11-30",
+  "kind": "viral",
+  "title": "@turingou 介绍 Ultra 订阅附带的 GCP 额度：收藏远高于转发，说明很多人是先存下来准备去开通。钩子是「会员费里还带一台小云主机」，传播靠省钱和可操作，但官方便宜写的是积分，不是直接送机器。",
+  "url": "https://x.com/turingou/status/2126923237485613140"
  }
 ]
