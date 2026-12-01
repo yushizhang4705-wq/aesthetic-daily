@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给 Agent 写动效画面说明 · 学习卡</title>
+  <style>
+:root {
+  --bg: #f3efe8;
+  --paper: #fffcf7;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --faint: #78716c;
+  --line: #e4ddd3;
+  --line-strong: #d6cdc0;
+  --accent: #1f4f4a;
+  --accent-soft: #e6f0ee;
+  --understood: #166534;
+  --understood-bg: #ecf8f0;
+  --question: #9a3412;
+  --question-bg: #fdece6;
+  --warn-bg: #f8f1e3;
+  --code-bg: #f4f1eb;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --radius: 14px;
+  --sidebar-w: 280px;
+  --header-h: 56px;
+  --font: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.75;
+  font-size: 17px;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100;
+}
+.skip:focus { left: 8px; }
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  background: rgba(243, 239, 232, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.menu-btn, .icon-btn {
+  appearance: none; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink);
+  border-radius: 8px; height: 36px; min-width: 36px;
+  padding: 0 10px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.menu-btn { display: inline-flex; align-items: center; gap: 6px; }
+.brand { font-weight: 650; font-size: 15px; letter-spacing: 0.01em; flex: 1; min-width: 0; }
+.brand small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; letter-spacing: 0; }
+.progress-chip {
+  font-size: 13px; color: var(--muted); white-space: nowrap;
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px;
+}
+.layout { display: flex; max-width: 1240px; margin: 0 auto; align-items: flex-start; }
+.sidebar {
+  position: sticky; top: var(--header-h);
+  width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  overflow: auto; padding: 20px 16px 40px 20px;
+  border-right: 1px solid var(--line);
+}
+.sidebar h2 { font-size: 12px; text-transform: none; letter-spacing: 0.08em; color: var(--faint); margin: 0 0 12px; font-weight: 650; }
+.toc-group { margin: 0 0 16px; }
+.toc-group-title { font-size: 12px; color: var(--faint); margin: 0 0 6px; font-weight: 650; }
+.toc a {
+  display: flex; align-items: flex-start; gap: 8px;
+  text-decoration: none; color: var(--ink);
+  padding: 5px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+}
+.toc a:hover { background: rgba(255, 252, 247, 0.8); }
+.toc a.active { background: var(--accent-soft); color: var(--accent); }
+.toc .mark {
+  flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px;
+  border-radius: 50%; border: 1.5px solid var(--line-strong);
+  background: transparent; display: inline-block;
+}
+.toc a.st-understood .mark { background: var(--understood); border-color: var(--understood); }
+.toc a.st-question .mark { background: var(--question); border-color: var(--question); border-radius: 4px; }
+.content { flex: 1; min-width: 0; padding: 24px 20px 80px; max-width: 820px; }
+.hero, .card, .panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero { padding: 28px 24px 24px; margin-bottom: 22px; }
+.hero h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.02em; }
+.hero .lead { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+.meta-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 700px) {
+  .meta-grid { grid-template-columns: 1fr 1fr; }
+}
+.meta-item {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.meta-item strong { display: block; font-size: 12px; color: var(--faint); margin-bottom: 2px; font-weight: 650; }
+.scope { margin-top: 14px; padding: 12px 14px; background: var(--warn-bg); border-radius: 10px; font-size: 14.5px; }
+.scope p { margin: 0 0 8px; }
+.scope p:last-child { margin: 0; }
+.how-to { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.how-to ol { margin: 6px 0 0; padding-left: 1.2em; }
+.card { padding: 22px 22px 20px; margin: 0 0 22px; scroll-margin-top: 72px; }
+.hero, .panel { scroll-margin-top: 72px; }
+.card:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-kicker { font-size: 12px; letter-spacing: 0.06em; color: var(--faint); font-weight: 650; margin: 0 0 4px; }
+.card h2 { font-size: 22px; line-height: 1.35; margin: 0 22px 14px 0; letter-spacing: -0.02em; }
+.section-label {
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  margin: 18px 0 6px; letter-spacing: 0.04em;
+}
+.card p, .card li { font-size: 16.5px; }
+.card p { margin: 0 0 10px; }
+.card ul, .card ol { margin: 0 0 10px; padding-left: 1.3em; }
+.card li { margin: 0 0 6px; }
+.pair { display: grid; gap: 10px; margin: 8px 0 12px; }
+@media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; } }
+.ex {
+  border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.65;
+  border: 1px solid var(--line);
+}
+.ex.bad { background: #fbf4f1; }
+.ex.good { background: #f1f7f3; }
+.ex .lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 4px; }
+.ex.bad .lbl { color: var(--question); }
+.ex.good .lbl { color: var(--understood); }
+.ex pre, .time-table, pre.block {
+  white-space: pre-wrap; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px; line-height: 1.6; margin: 0;
+  background: var(--code-bg); padding: 10px 12px; border-radius: 8px;
+  overflow-x: auto;
+}
+.term { margin: 0 0 8px; font-size: 15.5px; }
+.term strong { font-weight: 650; }
+.limits {
+  background: var(--bg); border-radius: 10px; padding: 12px 14px;
+  font-size: 15px; margin: 8px 0 10px;
+}
+.sources, .prereq { font-size: 14.5px; color: var(--muted); }
+.sources ul, .prereq ul { margin: 4px 0 0; }
+.quiz { margin-top: 8px; display: grid; gap: 12px; }
+.quiz-item {
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; background: #fff;
+}
+.quiz-stem { font-weight: 650; font-size: 15px; margin: 0 0 10px; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-opt {
+  appearance: none; width: 100%; text-align: left;
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  background: #fff; color: var(--ink);
+  font: inherit; font-size: 15px; line-height: 1.55;
+  padding: 10px 12px; cursor: pointer;
+  min-height: 44px;
+}
+.quiz-opt:hover, .quiz-opt:focus-visible {
+  border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  outline-offset: 1px;
+}
+.quiz-opt .key {
+  display: inline-block; min-width: 1.4em; font-weight: 700; color: var(--muted);
+}
+.quiz-item.is-answered .quiz-opt { cursor: default; }
+.quiz-item.is-answered .quiz-opt:hover,
+.quiz-item.is-answered .quiz-opt:focus-visible { outline: none; }
+.quiz-opt[aria-checked="true"] { border-color: var(--accent); background: #eef4ff; }
+.quiz-opt.is-correct { border-color: var(--understood); background: var(--understood-bg); }
+.quiz-opt.is-correct .key { color: var(--understood); }
+.quiz-opt.is-wrong { border-color: var(--question); background: var(--question-bg); }
+.quiz-opt.is-wrong .key { color: var(--question); }
+.quiz-feedback { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.quiz-feedback[hidden] { display: none; }
+.quiz-result { font-weight: 700; margin: 0 0 6px; }
+.quiz-result.is-correct { color: var(--understood); }
+.quiz-result.is-wrong { color: var(--question); }
+.quiz-explain p { margin: 0 0 8px; }
+.quiz-explain p:last-child { margin-bottom: 0; }
+.quiz-retry {
+  appearance: none; margin-top: 10px;
+  border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+
+.mark-btn {
+  appearance: none; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.mark-btn[aria-pressed="true"].understood {
+  background: var(--understood-bg); border-color: var(--understood); color: var(--understood);
+}
+.mark-btn[aria-pressed="true"].question {
+  background: var(--question-bg); border-color: var(--question); color: var(--question);
+}
+.q-toggle {
+  margin-left: auto;
+  appearance: none; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--ink);
+  width: 36px; height: 36px; border-radius: 50%;
+  font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+}
+.q-toggle[aria-expanded="true"], .q-toggle.has-text {
+  background: var(--question-bg); border-color: var(--question); color: var(--question);
+}
+.q-box { display: none; margin-top: 10px; width: 100%; }
+.q-box.open { display: block; }
+.q-box label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 4px; }
+.q-box textarea {
+  width: 100%; min-height: 88px; font: inherit; font-size: 15px;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: #fff; resize: vertical;
+}
+.panel { padding: 22px; margin: 28px 0; }
+.panel h2 { margin: 0 0 8px; font-size: 20px; }
+.panel p { margin: 0 0 12px; font-size: 15.5px; color: var(--muted); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.primary, .secondary {
+  appearance: none; border-radius: 10px; padding: 8px 14px;
+  font: inherit; font-size: 15px; cursor: pointer;
+}
+.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line-strong); }
+#copy-fallback { display: none; width: 100%; min-height: 180px; font: inherit; font-size: 14px; line-height: 1.6; padding: 12px; border-radius: 10px; border: 1px solid var(--line-strong); }
+#copy-fallback.show { display: block; }
+#copy-status { font-size: 14px; min-height: 1.5em; margin: 0 0 8px; }
+footer.page-foot { font-size: 13px; color: var(--faint); padding: 8px 0 24px; }
+.backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(28,25,23,0.35); z-index: 40;
+}
+@media (max-width: 899px) {
+  .menu-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; height: 100%;
+    z-index: 50; background: var(--paper);
+    transform: translateX(-105%); transition: transform 0.2s ease;
+    border-right: 1px solid var(--line-strong);
+    padding-top: 64px;
+  }
+  body.toc-open .sidebar { transform: translateX(0); }
+  body.toc-open .backdrop { display: block; }
+  .brand small { display: none; }
+  .content { padding: 16px 14px 80px; }
+  .hero, .card, .panel { padding: 18px 16px; }
+  .hero h1 { font-size: 24px; }
+  .q-toggle { margin-left: 0; }
+}
+@media (min-width: 900px) {
+  .menu-btn { display: none; }
+  .content { padding: 28px 32px 96px 28px; }
+}
+
+.back-home {
+  font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap;
+  padding: 4px 0;
+}
+.back-home:hover { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#top">跳到正文</a>
+  <header class="app-header">
+    <a class="back-home" href="../">日报</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="toc">目录</button>
+    <div class="brand">给 Agent 写动效说明 <small>鱼知道 · 一周学习卡</small></div>
+    <div class="progress-chip js-progress">已理解 0 / 19</div>
+  </header>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="layout">
+    <nav class="sidebar" id="toc" aria-label="课程目录">
+      <h2>目录 · <span class="js-progress">已理解 0 / 19</span></h2>
+      <div class="toc">
+        <div class="toc-group"><p class="toc-group-title">第 1 步 · 说明结构</p><a href="#c01"><span class="mark" aria-hidden="true"></span><span>画面说明是给执行者用的工作文件</span></a><a href="#c02"><span class="mark" aria-hidden="true"></span><span>每段画面要写的六项信息</span></a><a href="#c03"><span class="mark" aria-hidden="true"></span><span>写可核对的具体动作</span></a></div><div class="toc-group"><p class="toc-group-title">第 2 步 · 构图与布局</p><a href="#c04"><span class="mark" aria-hidden="true"></span><span>先决定观看顺序</span></a><a href="#c05"><span class="mark" aria-hidden="true"></span><span>用大小、对比和字重分主次</span></a><a href="#c06"><span class="mark" aria-hidden="true"></span><span>用距离和留白分组</span></a><a href="#c07"><span class="mark" aria-hidden="true"></span><span>把位置和叠放写成方位</span></a></div><div class="toc-group"><p class="toc-group-title">第 3 步 · 动势词汇</p><a href="#c08"><span class="mark" aria-hidden="true"></span><span>把运动拆成进场、强调、退场</span></a><a href="#c09"><span class="mark" aria-hidden="true"></span><span>用白话写缓动</span></a><a href="#c10"><span class="mark" aria-hidden="true"></span><span>日常克制，关键处才加表现力</span></a><a href="#c11"><span class="mark" aria-hidden="true"></span><span>变化越大，花费时间越长</span></a></div><div class="toc-group"><p class="toc-group-title">第 4 步 · 节奏与时长</p><a href="#c12"><span class="mark" aria-hidden="true"></span><span>单次动作的时长怎么给数字</span></a><a href="#c13"><span class="mark" aria-hidden="true"></span><span>先后顺序与读完再走的停顿</span></a><a href="#c14"><span class="mark" aria-hidden="true"></span><span>错开进场要写间隔和上限</span></a></div><div class="toc-group"><p class="toc-group-title">第 5 步 · 字与信息层级</p><a href="#c15"><span class="mark" aria-hidden="true"></span><span>先定信息层级，再给字分配角色</span></a><a href="#c16"><span class="mark" aria-hidden="true"></span><span>写出准确文案和停留时间</span></a><a href="#c17"><span class="mark" aria-hidden="true"></span><span>小字、数字和对比的下限</span></a></div><div class="toc-group"><p class="toc-group-title">第 6 步 · 综合练习</p><a href="#c18"><span class="mark" aria-hidden="true"></span><span>把含糊说明改写成完整说明</span></a><a href="#c19"><span class="mark" aria-hidden="true"></span><span>交稿前的自检清单</span></a></div>
+        <div class="toc-group">
+          <p class="toc-group-title">工具</p>
+          <a href="#questions-panel"><span class="mark" aria-hidden="true"></span><span>复制全部疑问</span></a>
+        </div>
+      </div>
+    </nav>
+    <main class="content">
+      
+<section class="hero" id="top">
+  <h1>给 Agent 写动效画面说明</h1>
+  <p class="lead">一周学习卡 · 面向用 HTML 拼视频的科普短视频场景。按知识依赖排列，一卡一个知识点。</p>
+  <div class="meta-grid">
+    <div class="meta-item"><strong>本周目标</strong>学会把「画面里有什么、怎么动、停多久、谁先谁后」写成 Agent 能直接执行的说明，并能用清单检查含糊的地方。</div>
+    <div class="meta-item"><strong>时间预算</strong>一周，每天约 1 小时，合计 7 小时。必学 6 小时 5 分，余下约 55 分钟用来复习疑问或重做综合练习。</div>
+    <div class="meta-item"><strong>7 小时怎么用</strong>第 1–5 天各完成一步（55–65 分钟），第 6–7 天做综合改写（70 分钟）。先读该步资料，再做对应卡片和检验任务。</div>
+    <div class="meta-item"><strong>适合谁</strong>没用过 After Effects，已经用 Agent 做过几个月动效；现在的做法是让 Agent 在浏览器里做 HTML，再拼成视频。</div>
+  </div>
+  <div class="scope">
+    <p><strong>本周能达到：</strong>用一份固定结构写出可执行的画面说明；把含糊句子改写成带位置、层级、动势、时长和顺序的说明；用清单自检，减少 Agent 猜画面。</p>
+    <p><strong>本周还做不到：</strong>自己设计完整的品牌动效系统；精通缓动曲线或手写 Remotion / 复杂动画代码；把界面动效里的毫秒数当成短视频的唯一正确答案。字要停多久，仍要按语速和预览微调。After Effects、3D / 粒子、生成式视频提示词、色彩体系也不在本周范围里。</p>
+  </div>
+  <div class="how-to">
+    <strong>怎么用这些卡片</strong>
+    <ol>
+      <li>按目录顺序学习。每张卡都标明了前置卡片和资料来源。</li>
+      <li>看完「是什么 / 为什么 / 怎么用」和例子后，做自测：先选出选项，再看解析。</li>
+      <li>学会了就点「已理解」；有卡住的地方点「有疑问」或右下角问号，把问题写下来。进度和疑问会保存在这台设备的浏览器里。</li>
+      <li>全部疑问可用页面底部的按钮一次复制，发给老师或 Agent，请对方换一种方式讲解。</li>
+    </ol>
+  </div>
+</section>
+
+      <article class="card" id="c01" data-card-id="c01">
+  <p class="card-kicker">第 1 步 · 卡片 1 / 19</p>
+  <h2>画面说明是给执行者用的工作文件</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>画面说明是给制作方看的工作文件。在本课里，制作方就是 Agent。它要在动手之前知道：这段片子做什么用、在哪看、屏幕上有什么、怎么动、停多久。</p>
+    <p>Pwak 把分镜写成可以拿来讨论的场景说明：按顺序写下每段画面发生什么。Granary 也写明，简报要在任何人开始移动形状之前，写清用途、投放位置和已经批准的内容。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>Agent 看不到你脑子里的画面。字段空着，它就会用自己的默认值填上。Pwak 写过：只说 “A dynamic scene”，并不能告诉工作室该动什么、为什么动。</p>
+    <p>你现在的做法是让 Agent 用 HTML 做成动效再拼成视频。说明写得越具体，它要猜的部分就越少，返工也会少。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>开始让 Agent 做某一段之前，先用固定字段把这段话写下来。某一项如果答案是「无口播」或「无音乐」，也要写出来。Granary 的填法是：每个字段都填；空白字段等于对方还得回头问你。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>这段要酷一点，有科技感，标题动起来就行。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>用途：让观众记住「大模型有时会编造像真的一样的答案」。投放：抖音 / 视频号，竖屏 9:16。时长：8 秒。口播：无（本段只靠屏幕上的字）。音乐：无。屏幕用字由说明给出，不由 Agent 改写。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>画面说明 / 分镜说明：</strong>按场景写下屏幕上有什么、怎么动、停多久的工作文件。</p><p class="term"><strong>执行者：</strong>按说明制作的人。本课里就是你使用的 Agent。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>项目级简报（目标、审批、预算）和场景级说明（这一段画面怎么排）是两层信息。本课重点是场景级，用来让 Agent 做 HTML 片段。投放平台、画幅、总时长仍要写在开头，否则场景说明会缺少边界。</p>
+    <p>Granary 的对象是与动画师协作，所以还会写审批轮次和文件格式。这些字段你可以省，但画幅、时长和准确文案不能省。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard: method and example</a>（开篇，以及 “A dynamic scene” 一句）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（What the template is for；How to fill it in）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><p>无。可直接阅读本卡。</p></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c01-q1" data-answer="b">
+    <p class="quiz-stem" id="c01-q1-stem">自测 1：下面哪一句已经可以交给 Agent 开工？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c01-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 做个有冲击力的开头。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 竖屏 9:16，6 秒，无口播。屏幕中央先出现标题「先别急着信」，停留 2 秒。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 标题飞进来，再给一点科技感。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>B 已经有画幅、时长、有无口播、准确文案和停留。A 和 C 还停留在气氛描写，执行者仍要猜画面。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c01-q" title="填写疑问">?</button>
+    <div class="q-box" id="c01-q">
+      <label for="c01-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c01-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c02" data-card-id="c02">
+  <p class="card-kicker">第 1 步 · 卡片 2 / 19</p>
+  <h2>每段画面要写的六项信息</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Pwak 建议每一段场景写六项信息：</p>
+    <ol>
+      <li>这段的角色：做钩子、解释一个动作、揭示结果，或给出下一步。</li>
+      <li>屏幕上的准确文案，长度要能在给定时间里读完。</li>
+      <li>视觉意图：有哪些元素、它们的主次，以及彼此关系。</li>
+      <li>运动：什么进入、改变或移走，以及这段如何接到下一段。</li>
+      <li>旁白：写出那句话，或明确写「无口播」。</li>
+      <li>时长与限制：这段几秒，以及必须保留的用词、参考或元素。</li>
+    </ol>
+    <p>Granary 还要求写明画幅、时长、需要几个版本，以及每一行字何时出现。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>这六项对应 Agent 做 HTML 动效时必须做的决定。缺一项，它就会自己补一项。例如只写标题、不写补充句是否出现，它可能自行加一行你没批准的解释。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>按这六项来写每一段，并在开头补上画幅。建议固定顺序，写成习惯。本课后面的构图、动势和节奏词汇，分别填进「视觉意图」「运动」「时长」这几栏。</p>
+    <pre class="block">画幅：9:16
+1. 角色：
+2. 屏幕文案：
+3. 视觉意图：
+4. 运动：
+5. 旁白：
+6. 时长与限制：</pre>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>先来一句大标题，再解释一下幻觉，最后提醒小心。</p></div><div class="ex good"><span class="lbl">写清楚</span><pre>画幅：9:16
+1. 角色：解释「大模型会编造像真的答案」。
+2. 屏幕文案：主标题「它会编得像真的」；补充「听起来完整，不等于核对过」。
+3. 视觉意图：中部信息块放标题和补充句，标题为主；底部放来源小字「示例，非真实引用」。背景是干净深色，无插画。
+4. 运动：标题从下方短距进入后停住；补充句随后淡入；来源小字最后淡入。本段结束时全部按较短时长淡出，接到下一段例子。
+5. 旁白：无。
+6. 时长与限制：本段 8 秒。用字不得改写。</pre></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>场景角色：</strong>这段在整条片子里负责什么，例如钩子或解释。这里不是指演员角色。</p><p class="term"><strong>视觉意图：</strong>先写清有哪些元素、谁主谁次、彼此如何分组，再写具体路径和缓动。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>把各段时长加起来，只得到一个初步上限。Pwak 写明：一段可以是 5 秒，里面的字仍可能太多。还要按真实速度检查，并留出画面静止、让人把字读完的时间。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（Describe each scene with six pieces of information；A scene the studio can work with）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（Shape and length；Copy）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c01">卡片 1：画面说明是给执行者用的工作文件</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c02-q1" data-answer="b">
+    <p class="quiz-stem" id="c02-q1-stem">自测 1：六项里哪一项经常被漏掉，却最容易导致返工？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c02-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 背景要不要用渐变。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 准确文案和旁白状态。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 缓动函数的英文名。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>准确文案和旁白状态漏写时，Agent 可能自撰一句，或在已有口播时再叠一行重复的字。画幅和秒数也很关键，但「写一句解释就行」这类空位最常见。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+  <div class="quiz-item" data-quiz-id="c02-q2" data-answer="b">
+    <p class="quiz-stem" id="c02-q2-stem">自测 2：如果本段没有口播，第五项可以省略吗？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c02-q2-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 可以省略，没有就不写。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 不可以省略，应明确写「旁白：无」。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 可以省略，Agent 会默认无口播。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>应明确写「旁白：无」。空白会让执行者以为你忘了给口播稿。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c02-q" title="填写疑问">?</button>
+    <div class="q-box" id="c02-q">
+      <label for="c02-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c02-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c03" data-card-id="c03">
+  <p class="card-kicker">第 1 步 · 卡片 3 / 19</p>
+  <h2>写可核对的具体动作，少写空的形容词</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>一份能用的说明，写的是可以核对的事实：准确的字、出现哪些元素、从哪到哪、何时开始。Pwak 给出的可用示例会写到这种程度：纸质背景上有一个窗口，里面是邮箱字段和 Invite 按钮；地址出现；光标点按钮；窗口变成 Invitation sent。</p>
+    <p>Granary 要求给出精确的词、数字、拼写和标点，以及每一行字应当出现的时间。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>「飞入」「酷炫」「有冲击力」没有可核对的标准。三个 Agent、三次生成，会做出三种完全不同的运动。你要改的时候，也说不清改的是方向、时长还是夸张程度。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>写完后做一次删词检查：把气氛类形容词拿掉，剩下的句子是否仍能制作。如果拿掉以后就不知道动什么了，就补上具体动作、位置和时点。</p>
+    <p>风格可以另外写一句，作为整段的气质限制，例如「整体克制，不要弹跳」。这一句不能代替路径和时长。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题帅气地飞进来，然后解释很有力量地出现，最后给一个醒目的警示。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>0.0 秒，主标题「它会编得像真的」从画面下方约 20% 的位置向上进入，停在中线偏上，水平居中。0.8 秒，补充句在标题下方 16 像素处原位淡入。6.5 秒，两行字一起短促淡出。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>可核对：</strong>换一个人按字面执行，能做出相近的结果；做完后也能指出哪一条没做到。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>「从下方约 20% 的位置进入」已经可执行，但仍允许预览时微调。本课不要求你写出精确到像素的动画曲线。关键是方向、起止关系、时点和文案可以被检查。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（A scene the studio can work with；以及对 “A dynamic scene” 的批评）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（Copy：exact words, numbers, spellings and punctuation, and the time each line should appear）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c02">卡片 2：每段画面要写的六项信息</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c03-q1" data-answer="b">
+    <p class="quiz-stem" id="c03-q1-stem">自测 1：哪一句已经是可核对的写法？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c03-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 数字很酷地跳出来。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 1.2 秒，主数字 37% 在中部原位出现，用等宽数字，从 0 计数到 37，计数过程约 0.6 秒，随后停住供阅读 2 秒。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 把中间那个数字做得有冲击力，跳动一下。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>B 有元素、位置、动作和时长，因而可以核对。你在自己的说明里用的数字和秒数可以不同，但这四项要写到。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c03-q" title="填写疑问">?</button>
+    <div class="q-box" id="c03-q">
+      <label for="c03-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c03-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c04" data-card-id="c04">
+  <p class="card-kicker">第 2 步 · 卡片 4 / 19</p>
+  <h2>先决定观看顺序</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>NN/G 把视觉层级定义为：组织平面上的设计元素，引导眼睛按你设定的重要性顺序去看。它控制信息如何被接收。他们建议在开始安排视觉之前，先写下内容的优先级，以及希望对方带走的要点。</p>
+    <p>IBM 的说法是：有效的层级提供视觉入口，并按重要性把视线从一项带到下一项。没有层级时，观众得在重量相近的元素里自己判断主次。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>HTML 画面如果没有事先写好的顺序，标题、补充、图标和来源很容易被做成一样大、一样亮，甚至一起出现。观众会不知道先看哪一句。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>先用一句话写下观看顺序，再去写位置和运动。例如：「先看到主标题，再看到那句解释，来源小字最后被扫到。」后面所有关于大小、对比和进场顺序的决定，都要服从这一句。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>画面里有标题、解释、小图标和来源，都放进去，显得丰富一些。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>观看顺序：1）主标题「它会编得像真的」；2）补充句「听起来完整，不等于核对过」；3）底部来源小字。图标只给标题做弱辅助，不得压过标题。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>视觉层级：</strong>通过大小、对比、分组和位置等手段，让眼睛按指定的重要性顺序阅读画面。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>层级由内容决定，不能只靠装饰。NN/G 提醒：模板定了还不够，填进去的内容也可能抢走焦点，例如一张颜色极强的图。写说明时如果使用了大色块、照片或闪动背景，要注明它是否允许压过标题。若不允许，就写「背景保持低对比，不得抢过主标题」。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" target="_blank" rel="noopener noreferrer">NN/G：Visual Hierarchy in UX: Definition</a>（定义、文首建议，以及结论段）</li><li><a href="https://www.ibm.com/design/language/layout/tips-and-techniques/" target="_blank" rel="noopener noreferrer">IBM Design Language：Tips and techniques</a>（Guide the eye / Hierarchy of information）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c02">卡片 2：每段画面要写的六项信息</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c04-q1" data-answer="b">
+    <p class="quiz-stem" id="c04-q1-stem">自测 1：为什么要先写观看顺序，再写「从左边滑入」？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c04-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 观看顺序写起来更短，能省时间。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 运动会把眼睛拉向正在动的东西。先决定运动、后决定层级时，次要元素可能因为先动或动得更大，而成为实际的视觉入口。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 「从左边滑入」在 HTML 里不好实现，要先避开。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>先写观看顺序，运动才能为主信息服务。如果先写运动，层级会被动作带偏。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c04-q" title="填写疑问">?</button>
+    <div class="q-box" id="c04-q">
+      <label for="c04-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c04-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c05" data-card-id="c05">
+  <p class="card-kicker">第 2 步 · 卡片 5 / 19</p>
+  <h2>用大小、对比和字重分出主次</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>NN/G 指出，视觉层级常靠颜色与对比、尺度（scale）和分组来建立。更大的元素更容易被注意到，尺寸可以当作重要性的标记。他们建议主要只用三档尺寸：小、中、大，例如标题、副标题和正文。最重要的元素最大；同时，最大的元素以不超过两个为宜。</p>
+    <p>对比来自元素与背景、与邻近元素在明度和饱和度上的差别，并不等于「用了某种颜色就有层级」。字重（粗细）和不同的字体处理也可以发信号。不要只靠颜色来表达层级，因为有人无法分辨某些配色。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>只对 Agent 说「标题大一点」，它不知道大多少，也不知道补充句和来源要不要跟着放大。先定三档，画面上就不容易出现五六种字号。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在说明里为每个元素标一档：大 / 中 / 小。主标题或主数字用「大」，补充句用「中」，来源或时间标注用「小」。需要时再加字重，例如「主标题用粗体，补充句用常规字重」。颜色只作为附加手段，并写明对比要足够。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题大一点，解释也醒目一点，来源用品牌橙，这样都看得见。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>字号只分三档。主标题：大，粗体，浅字深底，对比高。补充句：中，常规字重，对比同样要清楚，但尺寸明显小于标题。来源：小，放在底部，不靠橙色来制造重要性。最大的元素只有主标题这一项。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>尺度（scale）：</strong>用相对大小表示重要性。更大的通常更重要。</p><p class="term"><strong>对比：</strong>两个对象或一组对象之间可察觉的差异，用来表明它们不同，或让其中一项被看见。</p><p class="term"><strong>字重：</strong>字的粗细，如粗体与常规。粗体更容易从常规文本里跳出来。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>NN/G 建议：复杂设计里，对比变化不要超过 3 种；如果每样都在对比，就没有东西突出。鲜艳暖色（如红）他们建议留给警告或错误。科普里如果不是警告，慎用大红做装饰。</p>
+    <p>文中举例的 14–16 / 18–22 / 32 px，是网页正文到标题的参考。竖屏短视频的标题通常更大，不要照抄这些像素，只保留「三档、最重要的最大」这一条。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" target="_blank" rel="noopener noreferrer">NN/G：Visual Hierarchy in UX: Definition</a>（Color and contrast；Scale 及其中的最佳实践）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c04">卡片 4：先决定观看顺序</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c05-q1" data-answer="b">
+    <p class="quiz-stem" id="c05-q1-stem">自测 1：主标题和主数字都很大，会有什么问题？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c05-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 两个都大，重点会更清楚。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 「大」就不再能标明重点；同一帧里两个超大元素会对抢。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 只有小屏幕会有问题，竖屏短视频不受影响。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>NN/G 建议最大的元素以不超过两个为宜。若标题和数字都关键，可让数字成为唯一的「大」，标题改到「中」，或把它们拆到两个时间点。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c05-q" title="填写疑问">?</button>
+    <div class="q-box" id="c05-q">
+      <label for="c05-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c05-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c06" data-card-id="c06">
+  <p class="card-kicker">第 2 步 · 卡片 6 / 19</p>
+  <h2>用距离和留白把元素分成组</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>NN/G 写到：分组可以靠靠近和留白（内隐的组），也可以靠边框或背景容器（外显的组，他们称为 common region）。靠近的项会被看成一组。标题和它所对应的内容，间距应当更小；组与组之间，间距应当更大。周围留白更多的元素，更容易被当成独立的一组，也更容易获得注意。</p>
+    <p>IBM 把留白写成视觉上的停顿，让眼睛可以休息。留白把元素分开或拉近，用来区分重要性或优先级。拥挤会让设计难以进入。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>Agent 常把所有字按均等间距排成一列。你如果不写「哪两行是一对、和来源小字要分开」，画面会像一串互不相关的贴纸，观看顺序也会被打乱。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在说明里直接写分组。例如：「主标题和补充句是一组，两者靠近，作为中部信息块；来源小字单独一组，放在底部，与信息块拉开距离。」需要时才加底衬或边框。NN/G 提醒：额外的容器可能造成视觉杂乱，要节省着用。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题、解释、来源从上到下均匀排开，间距都一样。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>中部信息块：标题与补充句靠近，作为一组。信息块上下多留空白，让这一组先被看见。来源小字单独一组，靠近底部，与信息块的距离明显大于标题和补充句之间的距离。不加边框。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>接近（proximity）：</strong>距离更近的对象倾向于被看成同一组。</p><p class="term"><strong>留白：</strong>元素周围或之间的空白。它既是停顿，也是分组工具。</p><p class="term"><strong>共同区域（common region）：</strong>用边框或背景把若干元素圈在一起，形成外显的组。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>IBM 的建议是：能避免拥挤就避免。为了把信息塞进 8 秒而取消组间留白，会让人更难读。信息太多时，优先拆成两段场景，避免挤进同一帧。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" target="_blank" rel="noopener noreferrer">NN/G：Visual Hierarchy in UX: Definition</a>（Grouping: Proximity and Common Regions）</li><li><a href="https://www.ibm.com/design/language/layout/tips-and-techniques/" target="_blank" rel="noopener noreferrer">IBM Design Language：Tips and techniques</a>（Let it breathe）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c04">卡片 4：先决定观看顺序</a></li><li><a href="#c05">卡片 5：用大小、对比和字重分出主次</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c06-q1" data-answer="b">
+    <p class="quiz-stem" id="c06-q1-stem">自测 1：如何判断两组之间的空白够不够？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c06-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 看两组的颜色是否不同。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 做眯眼检查：把说明里的字想象成模糊色块。组仍能分成两块，空白就够。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 两组之间只要有一条线隔开就够。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>如果标题和补充句仍明显是一块，来源是另一块，分组就成立。如果全部糊成一根柱子，就加大组距，或减小组内距。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c06-q" title="填写疑问">?</button>
+    <div class="q-box" id="c06-q">
+      <label for="c06-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c06-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c07" data-card-id="c07">
+  <p class="card-kicker">第 2 步 · 卡片 7 / 19</p>
+  <h2>把位置和叠放写成可执行的方位</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>执行者还需要能在画面上定位的方位描述。IBM 强调要规划眼睛的移动，用主焦点和次级元素带领观看。Granary 指出，每个平台有自己的形状和安全区（safe area）。</p>
+    <p>对竖屏 HTML 画面来说，至少要写清：在 9:16 里位于上、中、下哪一带，如何对齐，以及谁叠在谁上面。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>「标题放在比较显眼的地方」无法执行。Agent 做 HTML 时必须决定区域、对齐和层叠。竖屏底部还常被进度条、账号名或字幕挡住，关键字如果贴着底边，播出时可能看不见。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>用分区来写位置：上三分之一、中部、下三分之一；或「水平居中，垂直位于中线偏上」。同时写对齐和层叠，例如：「标题在中部信息块最上层；如需半透明底衬，衬在文字下方，用来保证对比。」并写明画幅是 9:16。关键文字离开最边缘，避开底部可能被播放器控件挡住的区域。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题放中间好看的地方，小字随便靠下。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>画幅 9:16。主标题水平居中，位于垂直中线偏上，属于中部信息块。补充句在标题正下方，左缘与标题对齐或一同居中。来源小字在下三分之一靠下的位置，水平居中，但与底边保持间距，避免被播放控件挡住。文字在最上层，背景图案对比要低。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>层叠：</strong>谁在谁上面。上方的元素会遮住下方的元素。</p><p class="term"><strong>安全区：</strong>Granary 用来指不同平台各自不能把关键内容放得太靠边的区域。本课不给定具体像素。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>本课不要求掌握 IBM 的 2x Grid 或其他完整网格系统，那是他们的设计脚手架。Granary 提到了安全区，但没有给出像素值。写说明时用「留出边缘间距，关键字避开底部可能被挡住的区域」即可，不要编造具体安全区像素。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.ibm.com/design/language/layout/tips-and-techniques/" target="_blank" rel="noopener noreferrer">IBM Design Language：Tips and techniques</a>（Guide the eye / Compositional flow）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（Audience and platform：shape and safe area）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c04">卡片 4：先决定观看顺序</a></li><li><a href="#c06">卡片 6：用距离和留白把元素分成组</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c07-q1" data-answer="b">
+    <p class="quiz-stem" id="c07-q1-stem">自测 1：「垂直居中」和「中线偏上」有什么差别？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c07-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 没有差别，只是两种叫法。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 严格的垂直居中，在 9:16 里有时会显得偏下；「中线偏上」把主信息放在更常见的视觉入口，并给底部附属信息留出空间。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 「中线偏上」只适用于横屏，竖屏必须严格居中。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>下半部还常常要留给来源或字幕。写给 Agent 时，把你的选择写死，避免它每次理解不同。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c07-q" title="填写疑问">?</button>
+    <div class="q-box" id="c07-q">
+      <label for="c07-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c07-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c08" data-card-id="c08">
+  <p class="card-kicker">第 3 步 · 卡片 8 / 19</p>
+  <h2>把运动拆成进场、强调、退场</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>一个元素的运动通常可以拆成三截：它如何出现（进场）、在画面上如何被强调或保持（强调或停留）、如何离开（退场）。</p>
+    <p>Material 按元素与屏幕的关系来选择缓动：进入屏幕、在屏幕上开始并结束、永久离开、暂时离开，用法不同。Carbon 也区分元素进入视图、在视图中运动，以及从视图中移除。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>只写「标题动一下」，Agent 可能让标题一边进场一边放大一边闪。三截叠在一起，既难改，也容易打断观看顺序。拆开写，执行者才能按顺序做。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>为每个关键元素写三行：进场、停留或强调、退场。如果它不离开，就写「停留到这段结束」，或「切到下一段时淡出」。Pwak 也要求写这段如何接到下一段。</p>
+    <p>Material 的区分对短视频同样有用：这段用完不再出现，按永久离场来写；还要再回来的图标或字幕，按暂时离场来写。同一时刻只让一个元素做强调动作。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题动一下，图标也动一下，然后一起消失。</p></div><div class="ex good"><span class="lbl">写清楚</span><pre>主标题：从下方短距进入，停在中线偏上；进入后保持静止供阅读；本段结束时短促淡出，不再返回。
+补充句：标题停稳后再原位淡入；无强调动作；与标题一同淡出。
+小图标：与标题对齐，作为弱辅助，随标题进场，不做单独强调。</pre></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>进场：</strong>元素从无到有、或从画外进入画内的过程。</p><p class="term"><strong>强调：</strong>已在场的元素做一次短促变化，用来把注意力拉过去，例如轻微放大后回落。</p><p class="term"><strong>退场 / 离场：</strong>元素离开画面或消失。永久离场表示这段不再回来；暂时离场表示稍后还可能再出现。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>Carbon 提醒：动效应当有目的，要能增强对动作或变化的理解。为动而动会分散注意。同一时刻只强调一个元素，也和前面的视觉层级一致。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration" target="_blank" rel="noopener noreferrer">Material Design 3：Easing and duration</a>（Choosing an easing type：enter / permanent exit / temporary exit）</li><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview" target="_blank" rel="noopener noreferrer">Carbon Motion：Overview</a>（Easing；Motion design strategy）</li><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（Movement：what enters, changes or moves, and how the scene connects）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c02">卡片 2：每段画面要写的六项信息</a></li><li><a href="#c04">卡片 4：先决定观看顺序</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c08-q1" data-answer="b">
+    <p class="quiz-stem" id="c08-q1-stem">自测 1：补充句需要「强调」吗？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c08-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 需要，每个元素都应该弹一下才显得完整。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 通常不需要。补充句完成进场后保持静止，把强调留给主标题或后面出现的主数字。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 需要，补充句如果不强调，观众会读不完。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>若补充句也做弹跳或闪动，观看顺序会被打乱。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c08-q" title="填写疑问">?</button>
+    <div class="q-box" id="c08-q">
+      <label for="c08-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c08-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c09" data-card-id="c09">
+  <p class="card-kicker">第 3 步 · 卡片 9 / 19</p>
+  <h2>用白话写缓动</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Carbon 写：严格的匀速运动在人眼里显得不自然。屏幕上的元素应当较快地加速，再平滑地减速，像轻质材料的物理运动。缓动曲线描述的就是加速和减速的程度。Material 也写：现实中的物体起步和刹停都需要时间。没有缓动的转场显得僵硬、机械。</p>
+    <p>可以先记住四种白话说法：</p>
+    <ul>
+      <li>进场：从较快的速度开始，接近终点时放慢，稳稳停住。Material 称之为 decelerate（减速缓动）；Carbon 用 entrance easing 描述进入。</li>
+      <li>在屏幕上开始并结束的运动（例如轻微移位或强调）：起步干脆，落地要软。Material 写这类运动快速加速，再轻轻落地。</li>
+      <li>永久离场：从较慢开始，以较快速度离开，暗示收不回来。Material 称之为 accelerate（加速缓动）；Carbon 的 exit easing 也是离开时加速。</li>
+      <li>暂时离开、稍后还要回来：离开时放慢，仿佛停在画外，还叫得回来。Carbon 把这列为离场的例外，改用 standard easing；Material 对暂时离场也使用会在屏外停下的缓动。</li>
+    </ul>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>你不必先学会写出 cubic-bezier 数值，但要能指定速度如何变化。否则 Agent 常用匀速，或给每个元素不同的弹性跳动，同一条片子里的运动就会各说各话。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在运动栏用白话写缓动，必要时补一句给熟悉 CSS 的 Agent。例如：「进场用减速缓动，一出现就较快，停住时放慢。不要线性匀速，不要弹跳。」Carbon 也提醒：避免不自然、纯装饰性的缓动曲线。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题 ease 进来，再 bounce 一下更有趣。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>主标题从下方进入，使用减速缓动：较快地出现，接近终点时放慢并停稳。进入后保持静止，不做弹跳。本段结束时用较短的加速淡出，表示这段不再返回。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>缓动（easing）：</strong>运动过程中速度如何变化，也就是如何加速和减速。</p><p class="term"><strong>线性 / 匀速：</strong>从头到尾速度不变。Carbon 和 Material 都认为这种运动看起来不自然。</p><p class="term"><strong>减速缓动（decelerate / ease-out）：</strong>开始较快，结束时放慢。常用于进场。</p><p class="term"><strong>加速缓动（accelerate / ease-in）：</strong>开始较慢，结束时较快。常用于永久离场。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>Carbon 列出的具体贝塞尔数值不必背，也不必写进给 Agent 的说明，除非你的团队已经统一用某一套 token。Material 注明：Emphasized 曲线在部分 Web 和 iOS 上不受支持，这些平台应回退到 Standard。你让 Agent 在浏览器里做 HTML 时，写「先快后慢地停住，不要弹」比点名某种品牌曲线更稳妥。</p>
+    <p>Material 正在把部分产品转向弹簧物理系统。本卡只用仍适用于转场的 easing and duration 部分，不展开弹簧参数。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview" target="_blank" rel="noopener noreferrer">Carbon Motion：Overview</a>（Easing：standard / entrance / exit，以及暂时离场的例外）</li><li><a href="https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration" target="_blank" rel="noopener noreferrer">Material Design 3：Easing and duration</a>（Easing；Choosing an easing type）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c08">卡片 8：把运动拆成进场、强调、退场</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c09-q1" data-answer="b">
+    <p class="quiz-stem" id="c09-q1-stem">自测 1：「ease-in」和进场常用的减速，为什么会对不上？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c09-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 因为 HTML 不支持 ease-in。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 命名容易混。CSS 里的 ease-in 往往是起步慢、结束快，更接近离场用的加速；进场常用起步快、落地慢。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 减速只能用在退场，进场必须用线性运动。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>许多人口中的 ease-out 或 decelerate，才接近进场常用的「先快后慢地停住」。写给 Agent 时，优先用这种白话，必要时再补英文术语，减少名称造成的误会。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c09-q" title="填写疑问">?</button>
+    <div class="q-box" id="c09-q">
+      <label for="c09-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c09-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c10" data-card-id="c10">
+  <p class="card-kicker">第 3 步 · 卡片 10 / 19</p>
+  <h2>日常运动要克制，关键处才加表现力</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Carbon 把运动分成两种风格。Productive motion（生产性运动）追求高效和及时，同时保持克制、不挡路，适合需要专注完成任务的时刻。Expressive motion（表现性运动）更热情、更可见，用于重要时刻，或当运动本身在传递含义。他们建议把表现性运动留到偶尔出现的重要时刻，用来抓住注意，并给日常节奏一个间歇。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>短视频里很容易把每个字都做成弹跳、旋转或闪白。结果是没有一个时刻真正被强调，观看顺序也会塌掉。这条原则帮你在说明里规定配额：默认用克制的位移或淡入，只给一个关键信息加更明显的运动。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在一段说明的开头写总原则，例如：「本段默认用克制的短距位移和淡入；只对主标题进场使用更明显的运动。」然后在各个元素上标明「克制」或「强调」。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题弹进来，补充句也弹，数字再转一圈，这样比较热闹。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>总原则：默认克制。主标题从下方短距进入，这是本段唯一比较明显的运动。补充句原位淡入，数字只做短促的计数，都不再加弹跳或旋转。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>生产性运动（productive motion）：</strong>Carbon 用语，指克制、高效、不挡路的日常运动。</p><p class="term"><strong>表现性运动（expressive motion）：</strong>Carbon 用语，指更可见、用于重要时刻或本身传义的运动。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>这是界面设计系统里的分类。用在短视频时，把它当成「默认克制、重点加力」的配额，不必在 HTML 说明里写 Carbon 的 token 名称。Carbon 还写：最好的界面运动常常不被普通用户注意到；如果运动频繁被注意到，考虑减少。科普视频允许比工具界面更明显的运动，但同一时间很多东西都在抢，仍然会破坏层级。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview" target="_blank" rel="noopener noreferrer">Carbon Motion：Overview</a>（Style：Productive motion 与 Expressive motion；Evaluation checklist 中 unobtrusive 一条）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c08">卡片 8：把运动拆成进场、强调、退场</a></li><li><a href="#c04">卡片 4：先决定观看顺序</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c10-q1" data-answer="b">
+    <p class="quiz-stem" id="c10-q1-stem">自测 1：什么情况才值得加表现性运动？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c10-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 每个元素进场时都加，画面会更丰富。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 当运动本身在帮你说明一件事，或你要把注意引向本段最想被记住的一点。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 只要时长超过 8 秒，就应该加旋转或连续弹跳。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>例如主结论首次出现，或一个关键数字到位。装饰性的旋转、连续弹跳通常不值得加。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c10-q" title="填写疑问">?</button>
+    <div class="q-box" id="c10-q">
+      <label for="c10-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c10-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c11" data-card-id="c11">
+  <p class="card-kicker">第 3 步 · 卡片 11 / 19</p>
+  <h2>变化越大，花费时间越长；离场通常更短</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Carbon 写：时长由风格和运动的大小决定；生产性运动明显快于表现性运动。时长应随动画大小变化：元素移动的距离或缩放的幅度越大，动画就越长。</p>
+    <p>Material 写：覆盖小区域的转场用短时长（例如 200 ms），穿越较大区域的用长时长（例如 500 ms），这样速度感更一致。他们还写：离场、关闭或收起通常更短，因为它们需要的注意力少于接下来要做的事；进场或将留在屏幕上的转场用更长时长，好让人把注意放到新出现的东西上。文中的对照是进场约 500 ms、离场约 200 ms 这一量级。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>如果大标题从屏幕外穿越整个画面只用 100 ms，来路会看不清；如果一枚小字淡入用 800 ms，又会拖沓。把变化大小和进离场差别写进说明，Agent 才有依据选时长。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>写时长时带上原因。例如：「主标题从下方进入，跨越距离较大，进场约 400–500 ms；来源小字原位淡入，约 200–250 ms；整段结束时全部淡出约 200 ms。」</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>所有东西都用 0.3 秒进来，再用 0.3 秒出去。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>主标题跨越距离较大，进场 450 ms，减速停稳。补充句原位淡入，250 ms。来源小字淡入 200 ms。本段结束时三者一起淡出 200 ms，短于进场，好把时间留给下一段。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>时长（duration）：</strong>一次运动从开始到结束所用的时间。这里指动作本身，不含读字的停留。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>这些毫秒数来自界面转场，不是短视频里「字要停几秒」的时间。阅读和停留在第 4 步、第 5 步单独写。不要把标题进场写成 2 秒，那是把转场和阅读时间混在一起了。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview" target="_blank" rel="noopener noreferrer">Carbon Motion：Overview</a>（Duration）</li><li><a href="https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration" target="_blank" rel="noopener noreferrer">Material Design 3：Easing and duration</a>（Choosing a duration：size；enter vs. exit）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c08">卡片 8：把运动拆成进场、强调、退场</a></li><li><a href="#c09">卡片 9：用白话写缓动</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c11-q1" data-answer="b">
+    <p class="quiz-stem" id="c11-q1-stem">自测 1：小图标和大标题一起从底部进入，时长要一样吗？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c11-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 必须完全一样，否则画面会错。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 按「变化越大，时间越长」，大标题进场可以稍长；若两者作为同一组一起进入，也可以让时长接近。要把选择写明。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 图标应该更长，因为它更小，需要更多时间被看见。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>写说明时把选择写明：要么「同组同时、时长相同」，要么「标题 450 ms、图标 300 ms，图标不另做强调」。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c11-q" title="填写疑问">?</button>
+    <div class="q-box" id="c11-q">
+      <label for="c11-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c11-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c12" data-card-id="c12">
+  <p class="card-kicker">第 4 步 · 卡片 12 / 19</p>
+  <h2>单次动作的时长怎么给数字</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Val Head 建议把界面动效想成一个范围，不要让所有动作都用同一个 200 ms。她给出的起步范围是 200–500 ms：小元素或小变化靠近 200–300 ms；跨度大、或带复杂弹跳和弹性缓动的靠近 400–500 ms。</p>
+    <p>依据包括：相关研究里，约 100 ms 被视为瞬时，1 秒是保持思路连贯的上限。1 秒对界面动效往往已经太长，所以上限取一半到 500 ms。另有 Model Human Processor 的数据：平均约 230 ms 才能在视觉上感知到；再短得多，动画可能根本看不清。</p>
+    <p>Carbon 还提供一组静态时长 token，供对照：70 ms 用于按钮一类微交互，110 ms 用于淡入淡出类，150 ms 用于小扩展或短距离，240 ms 用于扩展或系统提示，400 ms 用于大扩展或重要通知，700 ms 用于背景变暗。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>给 Agent 写「快一点」无法执行。给一个范围，并标明这是单次位移或淡入的时间，它才能开始做。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在说明里写单次动作时长，用毫秒，或写成「约 0.3 秒」。先从 200–500 ms 里按变化大小来选，再在预览时微调。写清楚这是动作本身的时长，阅读停留要另写一行。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>进场快一点，不要拖。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>主标题进场 450 ms（短距上移，减速停稳）。补充句淡入 250 ms。以上都是动作时长。标题进场结束后，两行字再共同停留 2.5 秒供阅读，这一段不算在 450 ms 里。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>动作时长：</strong>位移、淡入、缩放本身从开始到结束的时间。</p><p class="term"><strong>停留 / 停顿：</strong>元素已经停稳之后，留给阅读或消化的静止时间。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <ul>
+      <li>Val Head 与 Carbon 的数字都来自界面，不是 15 秒影片的场景长度。</li>
+      <li>Val Head 一文写于 2016 年。依据是感知研究，范围仍可作为起步；她自己也写，让动作「感觉对」比死守精确数字更重要。</li>
+      <li>70–110 ms 的微交互在竖屏视频里往往看不清。科普画面里需要被看见的进场，不要用这么短的时间。</li>
+      <li>弹跳和弹性缓动会拉长所需时间，也更容易抢注意力。本课默认不使用，除非你为一次强调明确要求。</li>
+    </ul>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://valhead.com/2016/05/05/how-fast-should-your-ui-animations-be/" target="_blank" rel="noopener noreferrer">Val Head：How fast should your UI animations be?</a>（全文，200–500 ms 范围及其依据）</li><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview" target="_blank" rel="noopener noreferrer">Carbon Motion：Overview</a>（Duration tokens）</li><li><a href="https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration" target="_blank" rel="noopener noreferrer">Material Design 3：Easing and duration</a>（Suggested easing and duration pairs）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c11">卡片 11：变化越大，花费时间越长</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c12-q1" data-answer="b">
+    <p class="quiz-stem" id="c12-q1-stem">自测 1：为什么 150 ms 的进场在短视频里可能不够？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c12-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 因为 150 ms 已经超过短视频的单段上限。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 短于约 230 ms 的运动，有人会看不清来路。竖屏科普里需要被看见的标题进场，更适合从 200 ms 以上起算。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 因为 Agent 无法做出短于 300 ms 的动画。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>Val Head 引用的感知时间大约是 230 ms。Carbon 的 70–150 ms 主要用于界面微交互，不宜直接搬到需要被看清的标题进场上。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c12-q" title="填写疑问">?</button>
+    <div class="q-box" id="c12-q">
+      <label for="c12-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c12-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c13" data-card-id="c13">
+  <p class="card-kicker">第 4 步 · 卡片 13 / 19</p>
+  <h2>先后顺序与读完再走的停顿</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Carbon 的编排建议：多个元素需要动画时，把进场分散在时间上，不要同时介绍全部，这能降低理解负担。编排内容进场时，先从最稳定的内容开始，例如静态内容和标题栏，最后才是最重要的信息，例如主按钮或计算结果，好把注意集中过去。</p>
+    <p>Pwak 提醒：把各段时长加总，只是初步限制；5 秒的场景里仍可能字太多。要按真实速度检查，并安排画面静止的时间。Granary 要求标出每一行字何时出现。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>元素都写对了，却一起涌上来，记忆点会被冲掉。字还没读完就离场或切走，信息等于没有送出。给 Agent 的说明里要有开始时间、持续时间和停顿。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>写一份时间表：什么时候谁出现、动多久、停多久。稳定的框架（背景、已经确定的分区）可以在前面就位；你最想被记住的那一句或那个数字，可以稍晚出现，并给它单独的停留。接到下一段之前，留出读完的静止时间。</p>
+    <p>「最重要的放在后面」和「主标题最大、作为视觉入口」可以同时成立。主标题可以较早出现，并在尺寸上占第一位；需要被记住的结论或数字，可以稍晚出现并停住。若某段的主标题本身就是钩子，它可以既大又较早出现，但仍要有停顿。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题、解释、数字一起出来，停一会儿再切走。</p></div><div class="ex good"><span class="lbl">写清楚</span><pre>0.0–0.4 秒  背景和中部信息区就位（稳定框架）
+0.4–0.85 秒 主标题进场并停稳
+0.9–3.4 秒  标题停留；1.0 秒补充句淡入，两行一起停留供阅读
+3.4–3.8 秒  主数字 37% 出现在补充句下方
+3.8–6.5 秒  数字与文字共同停留
+6.5–6.7 秒  全部淡出，接到下一段</pre></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>编排（choreography）：</strong>多个元素如何在时间上配合，包括先后、重叠和停顿。</p><p class="term"><strong>稳定内容：</strong>Carbon 举例中较早出现的框架性内容，如壳体、导航、标题栏，用来让人先定向。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>Carbon 给出的五类顺序（静态框架 → 静态正文 → 动态内容 → 主操作 → 可视化）是界面加载的参考，不是科普短视频的唯一剧本结构。不要把「主按钮最后出现」生套成「logo 必须最后闪一次」。按这段要送达的信息来排。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography" target="_blank" rel="noopener noreferrer">Carbon Motion：Choreography</a>（Sequence and stagger；推荐的内容进场顺序）</li><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（时长加总只是初步限制，需按真实速度检查并安排静止）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（the time each line should appear）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c08">卡片 8：把运动拆成进场、强调、退场</a></li><li><a href="#c12">卡片 12：单次动作的时长怎么给数字</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c13-q1" data-answer="b">
+    <p class="quiz-stem" id="c13-q1-stem">自测 1：如何检查停顿够不够？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c13-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 看总时长是不是正好 8 的倍数。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 用真实语速把屏幕上的字读出声，看画面是否在你读完之前就开始离场或切换。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 每个标题统一停 1 秒，补充句统一停 1 秒。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>这是 Pwak 的办法。读不完就加停顿，或删字、拆成两段。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c13-q" title="填写疑问">?</button>
+    <div class="q-box" id="c13-q">
+      <label for="c13-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c13-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c14" data-card-id="c14">
+  <p class="card-kicker">第 4 步 · 卡片 14 / 19</p>
+  <h2>错开进场要写间隔，也要写总时长上限</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Carbon 举例：表格内容按 20 ms 错开进场，能明显降低认知负担。错开的元素变多时，要调整间隔，保证总时间仍在 500 ms 以内。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>一组同类项完全同时出现，会像一张平面一起贴上；间隔过大，又会让人等待。给 Agent 既要写「要错开」，也要写间隔和上限。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>当一组同类元素（三行要点、三个小标签）依次出现时，可以这样写：「三个要点自上而下错开进场，相邻间隔约 80–150 ms，三个进场全部结束不超过 0.5–0.8 秒，随后一起停留供阅读。」</p>
+    <p>界面里的 20 ms 在视频里往往太短，先后不容易被看清。可以略加大间隔，但把错开控制在短时间里，把更多时间留给后面的阅读停顿。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>三个要点一个一个跳出来，有节奏就行。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>三个要点作为同一组，自上而下错开淡入，每项进场 250 ms，相邻间隔 120 ms。三项全部到齐约 0.5 秒内完成，然后共同停留 3 秒。不要逐条等读完再出下一条，除非你把总时长写长，并确认仍读得完。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>错开（stagger）：</strong>一组同类元素依次开始运动，彼此间隔很短的时间。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>20 ms 和 500 ms 是 Carbon 对表格进场的例子，条件是「界面里快速铺开一组同类内容」。它不适用于主标题的阅读停顿、两段场景之间的切换，或一句口播对应的画面时长。不要把整段 12 秒片子压缩进 500 ms，也不要让 8 个元素各错开 300 ms，那会把进场拖成一场等待。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/choreography" target="_blank" rel="noopener noreferrer">Carbon Motion：Choreography</a>（Sequence and stagger，含 20 ms 与 500 ms 的例子和条件）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c13">卡片 13：先后顺序与读完再走的停顿</a></li><li><a href="#c12">卡片 12：单次动作的时长怎么给数字</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c14-q1" data-answer="b">
+    <p class="quiz-stem" id="c14-q1-stem">自测 1：三个长句要不要也按 120 ms 错开？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c14-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 要，错开越短，看起来越专业。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 若三句都需要读完才能懂，短错开后同时停留，可能仍然读不过来。更稳妥的是拆成两段，或拉长总停留。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 要，把错开间隔加长到 1 秒，就能解决字太多读不完的问题。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>错开解决的是「一组同类项如何快速铺开」，解决不了「字太多读不完」。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c14-q" title="填写疑问">?</button>
+    <div class="q-box" id="c14-q">
+      <label for="c14-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c14-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c15" data-card-id="c15">
+  <p class="card-kicker">第 5 步 · 卡片 15 / 19</p>
+  <h2>先定信息层级，再给字分配角色</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Material 把字按用途分成五种角色，每种还有大、中、小三档，用来建立页面层级：</p>
+    <ul>
+      <li>Display：屏幕上最大的字，留给短的重要文本或数字，在大屏幕上更合适。</li>
+      <li>Headline：短而强调的文本，适合作为主要段落或重要区域的标记，小屏幕上也常用。</li>
+      <li>Title：比 headline 小，用于中等强调、仍然较短的文本，例如次级段落或分区标题。</li>
+      <li>Body：较长的段落。</li>
+      <li>Label：更小的实用文字，如组件内文本、说明性的 caption，需要在小字号下也能快速阅读。</li>
+    </ul>
+    <p>NN/G 建议主要只用三档尺寸，最重要的最大，同时最大的元素以不超过两个为宜。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>如果每行字都像标题，或把来源写成和主结论一样大，观众会失去入口。先定「主信息、支持信息、附属信息」，再选角色，Agent 才不会把所有字做成同一级。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>先列信息清单，标出主 / 支持 / 附属，再映射到角色。竖屏科普里常用的对应是：</p>
+    <ul>
+      <li>主标题或主数字：Headline。极短、且确实要冲一下时，才考虑 Display。Material 写 Display 在大屏幕上更合适，手机竖屏要谨慎，避免一行只挤下两三个字、折行过碎。</li>
+      <li>一句补充：Title，或较短的 Body。</li>
+      <li>口播字幕、来源、时间标注：Label。</li>
+    </ul>
+    <p>然后在说明里写死：「主标题用 headline 级，补充句用 title 级，来源用 label 级。一共三档，不要再加第四档字号。」</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>标题、解释、三个小标签、来源都做成比较大的白字，这样都看得清。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>信息层级：主信息是标题「它会编得像真的」（headline，大，粗体）。支持信息是补充句（title，中）。附属信息是来源小字（label，小）。不另加第四档。三个小标签如需出现，也用 label，并视为同一组。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>字的角色（type role）：</strong>Material 按用途区分的文字等级，如 headline、title、body、label。它描述的是功能，不只是字号数字。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>Material 的五种角色来自应用界面字阶，不是要求你在一条短视频里用满五个级别。结合 NN/G 的三档原则，同一帧里同时出现的主要级别保持在三档以内。Body 不适合装饰性或手写感很强的字体，Material 写明：长文要选在小字号下仍可读的字体。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://m3.material.io/styles/typography/applying-type" target="_blank" rel="noopener noreferrer">Material Design 3：Applying type</a>（Roles：display / headline / title / body / label）</li><li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" target="_blank" rel="noopener noreferrer">NN/G：Visual Hierarchy in UX: Definition</a>（Scale：no more than 3 sizes；most important element biggest）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c05">卡片 5：用大小、对比和字重分出主次</a></li><li><a href="#c04">卡片 4：先决定观看顺序</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c15-q1" data-answer="b">
+    <p class="quiz-stem" id="c15-q1-stem">自测 1：字幕和主标题可以同一字号吗？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c15-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 可以，同一字号更整齐。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 一般不可以。字幕属于附属或同步信息，做成和主标题一样大，观看顺序会乱，也容易挡住主信息。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 可以，只要把字幕放在顶部即可。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>字幕用 label 或较小的 body，并在位置上与中部信息块分组分开。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c15-q" title="填写疑问">?</button>
+    <div class="q-box" id="c15-q">
+      <label for="c15-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c15-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c16" data-card-id="c16">
+  <p class="card-kicker">第 5 步 · 卡片 16 / 19</p>
+  <h2>写出准确文案，以及每行字的停留时间</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Granary 要求给出精确的词、数字、拼写和标点，以及每一行应当出现的时间，并标出可能还会改的行。Pwak 要求写准确的字，长度要配合阅读时间，还要按真实速度检查。</p>
+    <p>Material 在可读性一节建议：较大的 title、headline、display，行高约为字号的 1.2 倍；较小的 body、label，行高约 1.5 倍。行高太紧会破坏阅读节奏，太松则行与行不像一体。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>你写「加一句解释」，Agent 可能会自撰一句你没核对过的话。这对科普内容有风险。动画做完后再改一个词，时间轴也常常要重排。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>把每条上屏文字写成最终用字，并标开始时间和最短停留。停留按你出声朗读的时间来估，再留一点余量。需要折行时，写明在哪断开，避免 Agent 把一句拆得难以阅读。若使用多行标题，也注明行高按较大字号来，不要挤成一块。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>中间加一句解释幻觉的话，停一会儿。</p></div><div class="ex good"><span class="lbl">写清楚</span><pre>0.9 秒出现补充句，准确用字：
+「听起来完整，不等于核对过」
+单行，水平居中，位于标题下方。
+最短停留 2.5 秒。请按口语速度朗读，读不完则延长停留，不要改写句子。</pre></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>最短停留：</strong>这行字停稳之后，至少保持可见的时间。通常按朗读时间加一点余量来估。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>口播和屏幕字可以不必逐字相同，但要写明关系：是「屏幕标题概括口播」，还是「字幕完整复述口播」。若文案还未锁定，要像 Granary 说的那样标明哪些行可能改——这等于告诉 Agent，先不要把这段时间轴做死。本周目标仍是尽量先锁字，再做动效。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（Copy）</li><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（On-screen text；timing and readability holds）</li><li><a href="https://m3.material.io/styles/typography/applying-type" target="_blank" rel="noopener noreferrer">Material Design 3：Applying type</a>（Ensuring readability：line height）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c02">卡片 2：每段画面要写的六项信息</a></li><li><a href="#c13">卡片 13：先后顺序与读完再走的停顿</a></li><li><a href="#c15">卡片 15：先定信息层级，再给字分配角色</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c16-q1" data-answer="b">
+    <p class="quiz-stem" id="c16-q1-stem">自测 1：补充句有 18 个字，停留 1 秒够不够？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c16-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 够，1 秒已经能扫完一行。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 通常不够。请出声读一遍。中文 18 个字按从容语速，往往接近或超过 2 秒。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 够，补充句本来就不需要读完。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>1 秒更接近一个短标题的一瞥。以朗读为准，读不完就加停留或减字。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c16-q" title="填写疑问">?</button>
+    <div class="q-box" id="c16-q">
+      <label for="c16-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c16-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c17" data-card-id="c17">
+  <p class="card-kicker">第 5 步 · 卡片 17 / 19</p>
+  <h2>小字、数字和对比的下限</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>Material 要求文字与背景有足够对比。他们的两个主要目标是：大字对比至少 3:1，小字至少 4.5:1。链接除颜色外还要加下划线。NN/G 也写：不要只靠颜色表达层级，因为有人无法分辨某些配色；有意把次要文字对比做低，会伤害可读性，需要用对比检查。</p>
+    <p>Material 还建议：在表格里，或数值会经常变化的地方（例如时钟），使用等宽的表格数字（tabular / monospaced numbers），避免数字切换时布局左右跳动，并便于扫读。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>来源、注释、水印常常被做成浅灰小字，在压缩后的竖屏视频里会看不见。数字如果排成列，或做计数动画，用比例宽度数字会导致个位和十位对不齐，看起来像在晃。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>在说明里直接写限制：「来源小字与背景对比至少达到 4.5:1，不用浅灰描在浅底上。」「主数字若做计数动画，使用等宽数字，个位对齐。」主信息不要只靠颜色区别，再加大小或字重。</p>
+    
+  <div class="section-label">例子</div>
+<div class="pair"><div class="ex bad"><span class="lbl">含糊</span><p>来源用浅灰色就行，别抢标题。数字用普通字体跳一下。</p></div><div class="ex good"><span class="lbl">写清楚</span><p>来源用 label 级，颜色与背景对比至少 4.5:1，放在底部独立一组，靠位置和字号退居附属，不靠把字变浅来退让。主数字 37% 如做从 0 到 37 的计数，使用等宽数字，小数点和百分号位置保持稳定。</p></div></div>
+  <div class="section-label">术语</div>
+<p class="term"><strong>对比度 / 对比比值：</strong>文字与背景在明暗上的差异程度。Material 给出大字 3:1、小字 4.5:1 的目标。</p><p class="term"><strong>等宽数字 / 表格数字：</strong>每个数字占用相同宽度，切换时不易左右跳动，也便于纵向对齐。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>3:1 和 4.5:1 来自 Material 对界面文字的目标，和常见无障碍对比标准一致。最终仍要在目标设备上预览：加了滤镜、背景视频或压缩之后，对比可能会下降。本课不展开完整无障碍指南，只把这两条下限和「不要只靠颜色」写进说明。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://m3.material.io/styles/typography/applying-type" target="_blank" rel="noopener noreferrer">Material Design 3：Applying type</a>（Ensuring readability：tabular numbers；Accessibility：Color & contrast）</li><li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/" target="_blank" rel="noopener noreferrer">NN/G：Visual Hierarchy in UX: Definition</a>（Do not rely only on color；type contrast）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c05">卡片 5：用大小、对比和字重分出主次</a></li><li><a href="#c15">卡片 15：先定信息层级，再给字分配角色</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c17-q1" data-answer="b">
+    <p class="quiz-stem" id="c17-q1-stem">自测 1：为了不抢标题，能不能把来源做成很低的对比？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c17-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 能，越浅越不会抢标题。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 不能只靠把字变浅来退让。更稳妥的办法是：用更小的字号、放到底部独立一组、拉开与主信息的距离，对比仍要达到小字的下限。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 能，来源字本来就可以看不清。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>NN/G 提醒，靠降低对比来退让会伤害可读性。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c17-q" title="填写疑问">?</button>
+    <div class="q-box" id="c17-q">
+      <label for="c17-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c17-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c18" data-card-id="c18">
+  <p class="card-kicker">第 6 步 · 卡片 18 / 19</p>
+  <h2>把含糊说明改写成完整说明</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>这一张把前五步收在一起。目标是写出一份可直接交给 Agent 的说明：有画幅和总时长，有六项信息，有位置和层级，有进场 / 停留 / 退场，有时间表，有锁定的文案。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>分项会写之后，还要能在真实工作里一次写完。Agent 读的是整份说明，不是某一张卡片。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>请把下面这份含糊说明，改写成 9:16、总长 12 秒、可交给 Agent 用 HTML 制作的完整说明。可以无口播、无音乐。写完后用<a href="#c19">卡片 19 的清单</a>逐条打勾。有余力的话，把说明交给你常用的 Agent 做一版预览，记下它仍在猜的部分，再回到对应卡片补写。</p>
+    <div class="ex bad"><span class="lbl">练习原文（含糊）</span>
+    <p>做一条 12 秒的竖屏科普：先用大标题抓住人，中间解释大模型会编造像真的一样的答案，给一个例子，最后提醒要核对，露出「鱼知道」。</p>
+    </div>
+    <p>选完自测后，解析里有一份合格示例。它不是唯一写法。你的分段、秒数和用字可以不同，但字段要齐全，并且能按字面执行。</p>
+    
+  <div class="section-label">例子</div>
+
+    <p>写的时候建议按时间分段，每段都带六项信息和一张小时间表。不要只写一个总气氛段落。</p>
+    
+  <div class="section-label">术语</div>
+<p class="term"><strong>综合说明：</strong>把结构、构图、动势、节奏和文案写在同一份给执行者的文件里。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>示例只覆盖本周范围：2D 的字、简单形状和短距位移。不要在练习里加入 3D、粒子或生成式视频提示词。若 Agent 预览后仍在猜，优先补说明，先不要改代码。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（六项信息与可执行场景示例）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（画幅、时长、准确文案与每行出现时间）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c02">卡片 2：六项信息</a></li><li><a href="#c07">卡片 7：位置和叠放</a></li><li><a href="#c09">卡片 9：缓动</a></li><li><a href="#c13">卡片 13：顺序与停顿</a></li><li><a href="#c16">卡片 16：准确文案与停留</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c18-q1" data-answer="b">
+    <p class="quiz-stem" id="c18-q1-stem">自测 1：对照一份可执行的说明，下面哪一项最该单独检查？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c18-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 背景渐变用了几种颜色。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 是否写了画幅和总时长、每段角色、准确用字、位置与分组、进离场和缓动，以及动作时长与阅读停顿是否分开、署名有没有避开底边。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 缓动函数的英文名是否全部写成 cubic-bezier。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>对照时请检查：你是否写了画幅和总时长、每段角色、准确用字、位置与分组、进离场和缓动、动作时长与阅读停顿是否分开，以及署名有没有避开底边。</p>
+         <p>下面是一份可以执行的示例，供对照，不是标准答案。</p>
+         <pre class="block">项目约束
+画幅：9:16。总时长：12 秒。口播：无。音乐：无。用字不得改写。
+总原则：默认克制，不做弹跳或旋转。只有主标题进场比较明显。背景为干净深色，对比要低，不得抢字。文字在最上层。
+
+第 1 段（0.0–3.2 秒）钩子
+屏幕文案：主标题「它会编得像真的」。
+视觉意图：标题为唯一的「大」元素，headline 级，粗体，水平居中，位于中线偏上。本段无补充句、无 logo。
+运动：0.0 秒背景就位。0.3–0.8 秒标题从下方短距进入，减速停稳（约 450–500 ms）。之后静止。3.0–3.2 秒标题上移到中部信息块偏上，给下一段补充句让位，这是屏幕内运动，起步干脆、落地要软，约 300 ms。
+观看顺序：只看标题。
+
+第 2 段（3.2–7.4 秒）解释
+屏幕文案：保留标题；1 行补充「听起来完整，不等于核对过」。
+视觉意图：标题与补充句是一组，补充句为 title 级，位于标题正下方并靠近标题。组的上下多留白。
+运动：3.3–3.55 秒补充句原位淡入（约 250 ms），无强调。两行共同停留到 7.2 秒。7.2–7.4 秒整组短促淡出（约 200 ms），永久离开。
+停留：补充句出现后至少留 3.5 秒。请朗读，读不完则延长，总时长可在 12 秒内微调后段。
+
+第 3 段（7.4–10.2 秒）例子
+屏幕文案：label 级提示「例如」；title 级例子「把一座不存在的桥说得像百科」。
+视觉意图：提示字小，例子句中。两者靠近成一组，水平居中，位于中部。
+运动：7.4 秒提示字淡入 200 ms；7.55 秒例子句淡入 250 ms，间隔约 150 ms，两者到齐不超过 0.5 秒。共同停留到 10.0 秒，再在 200 ms 内淡出。
+
+第 4 段（10.2–12.0 秒）行动与署名
+屏幕文案：主信息「先核对，再相信」（headline 级，本段最大，也是本条片子里唯一再出现的大标题）；署名「鱼知道」（label 级）。
+视觉意图：主信息在中线偏上；署名单独一组，放在下三分之一，与主信息拉开距离，并离开底边，避免被播放控件挡住。小字与背景对比至少 4.5:1。
+运动：10.2–10.6 秒主信息短距上移进入，减速停稳。10.6–10.85 秒署名淡入。停留到 11.8 秒，11.8–12.0 秒全部淡出。</pre>
+         <p>对照时请检查：你是否写了画幅和总时长、每段角色、准确用字、位置与分组、进离场和缓动、动作时长与阅读停顿是否分开，以及署名有没有避开底边。</p>
+         </div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c18-q" title="填写疑问">?</button>
+    <div class="q-box" id="c18-q">
+      <label for="c18-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c18-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="c19" data-card-id="c19">
+  <p class="card-kicker">第 6 步 · 卡片 19 / 19</p>
+  <h2>交稿前的自检清单</h2>
+  <div class="section-label">是什么</div>
+<div class="js-what">
+    <p>这一张是交稿前用来找漏洞的清单。Pwak 的标准是：工作室能根据说明讨论并制作，而不必猜该动什么。Granary 的标准是：字段填齐，准确文案和时点写明。前面关于层级、缓动、时长和对比的限制，也收在这里，方便一遍过完。</p>
+    </div>
+  <div class="section-label">为什么跟写说明有关</div>
+
+    <p>写完后很容易觉得「已经够清楚了」。用清单逐条打勾，能发现自己习惯漏掉的那几项，例如旁白状态、阅读停顿或小字对比。</p>
+    
+  <div class="section-label">怎么用</div>
+
+    <p>把说明打印或复制到一边，按下面 12 条打勾。任何一条答不上来，就回到对应卡片补写，再交给 Agent。</p>
+    <ol>
+      <li>画幅、总时长、有无口播和音乐，都写了吗？（卡片 1、2）</li>
+      <li>每一段的角色（钩子、解释、例子、行动等）写了吗？（卡片 2）</li>
+      <li>所有上屏文字都是准确用字，还是仍有「写一句解释」这种空位？（卡片 3、16）</li>
+      <li>每个元素的位置、大小档、分组和层叠写了吗？（卡片 5、6、7）</li>
+      <li>观看顺序（先看到什么）写了吗？（卡片 4）</li>
+      <li>每个关键元素的进场、停留或强调、退场写了吗？（卡片 8）</li>
+      <li>缓动是白话可执行的吗？有没有不必要的弹跳？（卡片 9、10）</li>
+      <li>单次动作时长和阅读停顿分开写了吗？（卡片 11、12、13）</li>
+      <li>开始时间和先后顺序清楚吗？同类项如需错开，间隔和上限写了吗？（卡片 13、14）</li>
+      <li>字的主要层级是否控制在三档以内？小字对比和数字对齐注明了吗？（卡片 15、17）</li>
+      <li>下一段怎么接，写了吗？（卡片 2、8）</li>
+      <li>拿掉气氛类形容词之后，还能否按字面制作？（卡片 3）</li>
+    </ol>
+    
+  <div class="section-label">例子</div>
+
+    <p>用法示例：你写了「最后露出鱼知道」，但没写位置、字级、对比和出现时间。清单第 3、4、8、10 条就过不去。补成：「11.0 秒，署名『鱼知道』以 label 级出现在下三分之一，水平居中，离开底边，对比至少 4.5:1，淡入 200 ms，停留到结束。」</p>
+    
+  <div class="section-label">术语</div>
+<p class="term"><strong>自检：</strong>用固定问题检查说明是否可执行，而不是凭整体感觉判断『好像写清楚了』。</p>
+  <div class="section-label">条件与限制</div>
+<div class="limits">
+    <p>清单能减少猜测，不能代替在目标设备上预览。时长数字多来自界面动效准则，阅读停顿仍要以朗读和预览为准。Agent 做出第一版后，若某条仍被理解错，把错的那一条补进说明，比只说「再自然一点」更有效。</p>
+    </div>
+  <div class="section-label">来源</div>
+<div class="sources"><ul><li><a href="https://pwak.studio/en/guides/preparer-storyboard" target="_blank" rel="noopener noreferrer">Pwak：Motion design storyboard</a>（可执行场景应写清元素、运动与时长）</li><li><a href="https://www.granary.digital/motion-graphics-brief-template.html" target="_blank" rel="noopener noreferrer">Granary：Motion graphics brief template</a>（填齐字段；准确文案与时点）</li></ul></div>
+  <div class="section-label">前置卡片</div>
+<div class="prereq"><ul><li><a href="#c18">卡片 18：把含糊说明改写成完整说明</a></li></ul></div>
+  <div class="section-label">自测</div>
+<div class="quiz">
+  <div class="quiz-item" data-quiz-id="c19-q1" data-answer="b">
+    <p class="quiz-stem" id="c19-q1-stem">自测 1：用这份清单检查卡片 18 的示例，哪一条最容易漏？</p>
+    <div class="quiz-options" role="radiogroup" aria-labelledby="c19-q1-stem">
+      <button type="button" class="quiz-opt" role="radio" data-key="a" aria-checked="false"><span class="key">A.</span> 画幅是不是 9:16，因为这一条最显眼。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="b" aria-checked="false"><span class="key">B.</span> 常见漏项是：动作时长和阅读停顿混在一起、署名对比和避让底边、以及段与段如何衔接。</button>
+      <button type="button" class="quiz-opt" role="radio" data-key="c" aria-checked="false"><span class="key">C.</span> 有没有写「鱼知道」这四个字的拼音。</button>
+    </div>
+    <div class="quiz-feedback" hidden>
+      <p class="quiz-result"></p>
+      <div class="quiz-explain"><p>这些分别对应清单里的第 8、10、11 条。示例里把这些都写了，对照时看你自己的稿是否也写到了同一粒度。</p></div>
+      <button type="button" class="quiz-retry">再选一次</button>
+    </div>
+  </div>
+</div>
+  <div class="card-actions">
+    <button type="button" class="mark-btn understood" aria-pressed="false">已理解</button>
+    <button type="button" class="mark-btn question" aria-pressed="false">有疑问</button>
+    <button type="button" class="q-toggle" aria-expanded="false" aria-controls="c19-q" title="填写疑问">?</button>
+    <div class="q-box" id="c19-q">
+      <label for="c19-q-ta">写下这张卡片的疑问</label>
+      <textarea id="c19-q-ta" rows="4" placeholder="例如：这一条在竖屏口播里该怎么写？"></textarea>
+    </div>
+  </div>
+</article>
+
+      
+<section class="panel" id="questions-panel">
+  <h2>全部疑问</h2>
+  <p>复制内容包含卡片标题、必要上下文和你写下的问题，并附上一句请对方生成补充教材的说明。若自动复制失败，会出现文本框，可手动全选复制。</p>
+  <p id="copy-status" role="status"></p>
+  <div class="row-actions">
+    <button type="button" class="primary" id="copy-questions">一键复制全部疑问</button>
+    <button type="button" class="secondary" id="show-questions">显示可手动复制的文本</button>
+    <button type="button" class="secondary" id="reset-progress">清除本地进度</button>
+  </div>
+  <p class="sources">当前已记录的疑问条数（含已写问题和已标「有疑问」的卡片）：<strong class="js-qcount">0</strong></p>
+  <textarea id="copy-fallback" hidden readonly aria-label="可手动复制的疑问文本"></textarea>
+</section>
+
+      <footer class="page-foot">
+        进度保存在本机浏览器（localStorage 键名：mika-yuzhidao-agent-motion-brief-cards-v1）。不上传到服务器。课文原理来自页面中已链接的公开资料，例子改写为给 Agent 写 HTML 动效说明的场景。
+      </footer>
+    </main>
+  </div>
+  <script>
+(function () {
+  var STORAGE_KEY = "mika-yuzhidao-agent-motion-brief-cards-v1";
+  var cards = Array.prototype.slice.call(document.querySelectorAll("article.card[data-card-id]"));
+  var ids = cards.map(function (c) { return c.getAttribute("data-card-id"); });
+
+  function defaultState() {
+    var state = { cards: {}, quizzes: {} };
+    ids.forEach(function (id) {
+      state.cards[id] = { status: "", question: "" };
+    });
+    return state;
+  }
+
+  function load() {
+    var state = defaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return state;
+      var data = JSON.parse(raw);
+      if (!data || !data.cards) return state;
+      ids.forEach(function (id) {
+        var item = data.cards[id];
+        if (!item) return;
+        if (item.status === "understood" || item.status === "question") {
+          state.cards[id].status = item.status;
+        }
+        if (typeof item.question === "string") {
+          state.cards[id].question = item.question;
+        }
+      });
+      if (data.quizzes && typeof data.quizzes === "object") {
+        state.quizzes = {};
+        Object.keys(data.quizzes).forEach(function (qid) {
+          var v = data.quizzes[qid];
+          if (v === "a" || v === "b" || v === "c") state.quizzes[qid] = v;
+        });
+      }
+      return state;
+    } catch (e) {
+      return state;
+    }
+  }
+
+  function save(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      setCopyStatus("进度未能保存。可能是浏览器禁止了本地存储。", true);
+    }
+  }
+
+  var state = load();
+
+  function titleOf(id) {
+    var el = document.querySelector('article.card[data-card-id="' + id + '"]');
+    if (!el) return id;
+    var kicker = el.querySelector(".card-kicker");
+    var h = el.querySelector("h2");
+    var t = (h ? h.textContent : id).trim();
+    var k = kicker ? kicker.textContent.trim() : "";
+    return k ? (k + " · " + t) : t;
+  }
+
+  function contextOf(id) {
+    var el = document.querySelector('article.card[data-card-id="' + id + '"]');
+    if (!el) return "";
+    var w = el.querySelector(".js-what");
+    if (!w) return "";
+    var text = w.textContent.replace(/\s+/g, " ").trim();
+    if (text.length > 180) text = text.slice(0, 180) + "…";
+    return text;
+  }
+
+  function applyCard(id) {
+    var article = document.querySelector('article.card[data-card-id="' + id + '"]');
+    if (!article) return;
+    var item = state.cards[id];
+    var u = article.querySelector(".mark-btn.understood");
+    var q = article.querySelector(".mark-btn.question");
+    if (u) u.setAttribute("aria-pressed", item.status === "understood" ? "true" : "false");
+    if (q) q.setAttribute("aria-pressed", item.status === "question" ? "true" : "false");
+    var ta = article.querySelector(".q-box textarea");
+    if (ta && ta.value !== item.question) ta.value = item.question;
+    var toggle = article.querySelector(".q-toggle");
+    if (toggle) {
+      toggle.classList.toggle("has-text", !!(item.question && item.question.trim()));
+    }
+    var tocLink = document.querySelector('.toc a[href="#' + id + '"]');
+    if (tocLink) {
+      tocLink.classList.remove("st-understood", "st-question");
+      if (item.status === "understood") tocLink.classList.add("st-understood");
+      if (item.status === "question") tocLink.classList.add("st-question");
+    }
+  }
+
+  function updateProgress() {
+    var total = ids.length;
+    var done = 0;
+    var qCount = 0;
+    ids.forEach(function (id) {
+      if (state.cards[id].status === "understood") done += 1;
+      if (state.cards[id].status === "question" || (state.cards[id].question && state.cards[id].question.trim())) qCount += 1;
+    });
+    var chips = document.querySelectorAll(".js-progress");
+    chips.forEach(function (chip) {
+      chip.textContent = "已理解 " + done + " / " + total;
+    });
+    var qLabel = document.querySelector(".js-qcount");
+    if (qLabel) qLabel.textContent = String(qCount);
+  }
+
+  function renderAll() {
+    ids.forEach(applyCard);
+    updateProgress();
+  }
+
+  function setStatus(id, status) {
+    if (!state.cards[id]) return;
+    if (state.cards[id].status === status) {
+      state.cards[id].status = "";
+    } else {
+      state.cards[id].status = status;
+    }
+    save(state);
+    applyCard(id);
+    updateProgress();
+  }
+
+  function setQuestion(id, text) {
+    if (!state.cards[id]) return;
+    state.cards[id].question = text;
+    save(state);
+    applyCard(id);
+    updateProgress();
+  }
+
+  function buildCopyText() {
+    var blocks = [];
+    ids.forEach(function (id) {
+      var q = (state.cards[id].question || "").trim();
+      var marked = state.cards[id].status === "question";
+      if (!q && !marked) return;
+      var body = q || "（已标记「有疑问」，但还没有写下具体问题。）";
+      blocks.push(
+        "【卡片】" + titleOf(id) + "\n" +
+        "【上下文】本课目标是：给 Agent 写清画面里有什么、怎么动。我的基础是：没用过 After Effects，用 Agent 做过几个月 HTML 动效视频。本张卡片讲的是：" + contextOf(id) + "\n" +
+        "【疑问】" + body
+      );
+    });
+    var head = "我在学习「给 Agent 写动效画面说明」时遇到下面这些疑问。\n\n";
+    var tail = "\n\n请换一种方式讲解这些疑问，补充例子与前置知识，生成补充教材。";
+    if (!blocks.length) {
+      return "我还没有记录疑问。请先在卡片上点击问号写下问题，或把卡片标为「有疑问」。";
+    }
+    return head + blocks.join("\n\n") + tail;
+  }
+
+  function setCopyStatus(msg, isError) {
+    var el = document.getElementById("copy-status");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = isError ? "#9a3412" : "#166534";
+  }
+
+  function showFallback(text) {
+    var box = document.getElementById("copy-fallback");
+    if (!box) return;
+    box.value = text;
+    box.classList.add("show");
+    box.removeAttribute("hidden");
+    box.focus();
+    box.select();
+  }
+
+  function copyQuestions() {
+    var text = buildCopyText();
+    var fallbackNeeded = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setCopyStatus("已复制全部疑问。", false);
+        var box = document.getElementById("copy-fallback");
+        if (box) {
+          box.classList.remove("show");
+          box.setAttribute("hidden", "hidden");
+        }
+      }).catch(function () {
+        showFallback(text);
+        setCopyStatus("自动复制失败，请从下面的文本框手动复制。", true);
+      });
+    } else {
+      showFallback(text);
+      try {
+        var ok = document.execCommand("copy");
+        setCopyStatus(ok ? "已复制全部疑问。" : "自动复制失败，请从下面的文本框手动复制。", !ok);
+      } catch (e) {
+        setCopyStatus("自动复制失败，请从下面的文本框手动复制。", true);
+      }
+    }
+  }
+
+  cards.forEach(function (article) {
+    var id = article.getAttribute("data-card-id");
+    var u = article.querySelector(".mark-btn.understood");
+    var q = article.querySelector(".mark-btn.question");
+    if (u) u.addEventListener("click", function () { setStatus(id, "understood"); });
+    if (q) q.addEventListener("click", function () {
+      setStatus(id, "question");
+      var box = article.querySelector(".q-box");
+      var toggle = article.querySelector(".q-toggle");
+      if (box && !box.classList.contains("open")) {
+        box.classList.add("open");
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        var ta = article.querySelector(".q-box textarea");
+        if (ta) ta.focus();
+      }
+    });
+    var toggle = article.querySelector(".q-toggle");
+    var box = article.querySelector(".q-box");
+    if (toggle && box) {
+      toggle.addEventListener("click", function () {
+        var open = !box.classList.contains("open");
+        box.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          var ta = box.querySelector("textarea");
+          if (ta) ta.focus();
+        }
+      });
+    }
+    var ta = article.querySelector(".q-box textarea");
+    if (ta) {
+      ta.addEventListener("input", function () { setQuestion(id, ta.value); });
+    }
+  });
+
+  var copyBtn = document.getElementById("copy-questions");
+  if (copyBtn) copyBtn.addEventListener("click", copyQuestions);
+
+  var showBtn = document.getElementById("show-questions");
+  if (showBtn) showBtn.addEventListener("click", function () {
+    var text = buildCopyText();
+    showFallback(text);
+    setCopyStatus("已在文本框中列出全部疑问，可直接手动复制。", false);
+  });
+
+  var resetBtn = document.getElementById("reset-progress");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    if (!window.confirm("清除本页保存在这台设备上的学习进度和疑问？此操作只影响本学习页。")) return;
+    state = defaultState();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    cards.forEach(function (article) {
+      var box = article.querySelector(".q-box");
+      var toggle = article.querySelector(".q-toggle");
+      if (box) box.classList.remove("open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+    loadQuizzes(state);
+    renderAll();
+    setCopyStatus("已清除本地进度。", false);
+    var box = document.getElementById("copy-fallback");
+    if (box) {
+      box.classList.remove("show");
+      box.setAttribute("hidden", "hidden");
+      box.value = "";
+    }
+  });
+
+  var menuBtn = document.getElementById("menu-btn");
+  var backdrop = document.getElementById("backdrop");
+  function closeToc() { document.body.classList.remove("toc-open"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); }
+  function openToc() { document.body.classList.add("toc-open"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "true"); }
+  if (menuBtn) menuBtn.addEventListener("click", function () {
+    if (document.body.classList.contains("toc-open")) closeToc(); else openToc();
+  });
+  if (backdrop) backdrop.addEventListener("click", closeToc);
+  function scrollToCard(href) {
+    if (!href || href.charAt(0) !== "#") return false;
+    var target = document.querySelector(href);
+    if (!target) return false;
+    var header = document.querySelector(".app-header");
+    var offset = (header ? header.getBoundingClientRect().height : 56) + 16;
+    var y = window.scrollY + target.getBoundingClientRect().top - offset;
+    window.scrollTo({ top: Math.max(0, y), left: 0, behavior: "instant" });
+    return true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href");
+      if (!scrollToCard(href)) return;
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, "", href);
+      else location.hash = href;
+      if (a.closest(".toc")) closeToc();
+    });
+  });
+  if (location.hash) scrollToCard(location.hash);
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  function setActive() {
+    var current = ids[0];
+    for (var i = 0; i < cards.length; i++) {
+      var rect = cards[i].getBoundingClientRect();
+      if (rect.top <= 96) current = cards[i].getAttribute("data-card-id");
+    }
+    tocLinks.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", setActive, { passive: true });
+
+
+  function quizKey(id) { return id; }
+
+  function applyQuiz(item, choice) {
+    var answer = item.getAttribute("data-answer");
+    var feedback = item.querySelector(".quiz-feedback");
+    var result = item.querySelector(".quiz-result");
+    var opts = item.querySelectorAll(".quiz-opt");
+    item.classList.toggle("is-answered", !!choice);
+    opts.forEach(function (btn) {
+      var key = btn.getAttribute("data-key");
+      btn.setAttribute("aria-checked", choice === key ? "true" : "false");
+      btn.classList.remove("is-correct", "is-wrong");
+      if (!choice) return;
+      if (key === answer) btn.classList.add("is-correct");
+      else if (key === choice) btn.classList.add("is-wrong");
+    });
+    if (!choice) {
+      if (feedback) feedback.hidden = true;
+      if (result) { result.textContent = ""; result.className = "quiz-result"; }
+      return;
+    }
+    var correct = choice === answer;
+    if (result) {
+      result.textContent = correct ? "选对了。" : "还不对，正确答案已标出。";
+      result.className = "quiz-result " + (correct ? "is-correct" : "is-wrong");
+    }
+    if (feedback) feedback.hidden = false;
+  }
+
+  function loadQuizzes(state) {
+    if (!state.quizzes) state.quizzes = {};
+    document.querySelectorAll(".quiz-item").forEach(function (item) {
+      var id = item.getAttribute("data-quiz-id");
+      applyQuiz(item, state.quizzes[id] || "");
+    });
+  }
+
+  document.querySelectorAll(".quiz-item").forEach(function (item) {
+    item.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (item.classList.contains("is-answered")) return;
+        var id = item.getAttribute("data-quiz-id");
+        var key = btn.getAttribute("data-key");
+        if (!state.quizzes) state.quizzes = {};
+        state.quizzes[id] = key;
+        save(state);
+        applyQuiz(item, key);
+      });
+    });
+    var retry = item.querySelector(".quiz-retry");
+    if (retry) {
+      retry.addEventListener("click", function () {
+        var id = item.getAttribute("data-quiz-id");
+        if (state.quizzes) delete state.quizzes[id];
+        save(state);
+        applyQuiz(item, "");
+      });
+    }
+  });
+  loadQuizzes(state);
+
+  renderAll();
+  setActive();
+})();
+
+  </script>
+</body>
+</html>
