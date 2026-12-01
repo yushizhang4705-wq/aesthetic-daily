@@ -1,0 +1,485 @@
+{
+ "kicker": "审美日报",
+ "title": "2026-12-01 审美日报",
+ "flag": "【看过画面（抽帧）】",
+ "note": "今天周二，按轮换拆片头。细拆 BUCK 悉尼给 NodeFest 2026 做的开场片：小人走在巨大的圆角形状里，人名有时是 3D 建筑、有时是可以坐上去的字。看片工具已完整看完 129.8 秒。国外信源扫过之后，合格新作 8 条，不够 10 条，不硬凑。赞、踩和评论与上次一致，没有新的反馈要记。",
+ "sources": "X（@60fpsdesign、@jh3yy、@codrops、@awwwards、@greensock、@motionimo、@orpetron、@cleoabram，以及 motion design / Three.js / kinetic typography / opening titles 关键词搜索）、Codrops、Awwwards、GSAP、Motionographer、Stash、Vimeo Staff Picks、Typewolf、It's Nice That（源站 502）、YouTube（Kurzgesagt、TED-Ed、Cleo Abram、Vox、Bloomberg、MKBHD、Johnny Harris、Wendover、Apple 等）",
+ "items": [
+  {
+   "cat": "片头片尾 · 字体版式",
+   "tags": [
+    "片头片尾",
+    "字体版式",
+    "3D质感"
+   ],
+   "title": "NodeFest 2026 Opening Titles: Handmade Edition",
+   "author": "BUCK Sydney（配乐 Otis）",
+   "date": "Motionographer 2026-11-30",
+   "flag": "【看过视频】",
+   "links": [
+    [
+     "看 Vimeo ↗",
+     "https://vimeo.com/1249503091"
+    ],
+    [
+     "Motionographer ↗",
+     "https://motionographer.com/quickie/buck-nodefest-opening-titles-handmade-edition-2/"
+    ],
+    [
+     "活动页 ↗",
+     "https://www.nodefest.com.au/"
+    ]
+   ],
+   "good": "129.8 秒开场片，看片工具完整看完。一个很小的人走在巨大的圆角色块里，几乎被形状吞掉。人名不是统一贴在角落：有的是厚块字站在金币后面，有的字母散在圆片上，有的是可以穿过去的 3D 建筑，有的是绿色气球字，小人就坐在上面。中间只用了一次硬切，其余都是形状挤扁、撑满或一只大手擦过去接下一场",
+   "borrow": "片头里的人名不要做成统一的左下角贴片。让字成为场景的一部分：有的当建筑钻过去，有的让小人停在字旁边当锚点。下面有细拆",
+   "embed": "https://player.vimeo.com/video/1249503091",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "129.8 秒成片，看片工具完整看过；时间点按画面节拍大约到秒。看片工具听不到声音，不写卡点秒数",
+     "字体未识别（各场人名写法不一样：厚块字、细无衬线、剪纸齿边、气球字）",
+     "颜色很满，红、蓝、橙、紫、绿都有，但材料统一成哑光黏土或软塑料，最后一层纸质颗粒把 2D 和 3D 粘在一起",
+     "灯光很软，没有廉价光斑和粒子炫技"
+    ]
+   },
+   "id": "2026-12-01-01",
+   "embed_type": "vimeo",
+   "url": "https://vimeo.com/1249503091",
+   "cover": "covers/2026-12-01/01.jpg"
+  },
+  {
+   "cat": "MG · 知识讲解",
+   "tags": [
+    "MG",
+    "知识讲解"
+   ],
+   "title": "Cultivate the UPSIDE of Chicken",
+   "author": "Noma Bar（设计/插画）× Ale Pixel（Alejo Accini，动画）/ Dutch Uncle（客户 UPSIDE Foods）",
+   "date": "Stash 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 Vimeo ↗",
+     "https://vimeo.com/1251081864"
+    ],
+    [
+     "Stash 报道 ↗",
+     "https://www.stashmedia.tv/noma-bar-ale-pixel-cultivate-the-upside-of-chicken/"
+    ]
+   ],
+   "good": "50 秒品牌片。颜色只锁在橙和米白里。烤箱里的鸡、心形、鸡蛋、烧瓶、细胞、牛头、牛排，都是同一套粗图形，一个形慢慢变成下一个，把「实验室里长出来的鸡肉」讲完，没有旁白堆术语",
+   "borrow": "讲一个不好懂的过程，先定一套两色的粗图形，让同一个形变来变去（心、细胞、动物、盘子），不要每换一个概念就换一套风格",
+   "embed": "https://player.vimeo.com/video/1251081864",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "50 秒成片，按抽帧看过画面",
+     "几乎没有正文，图形本身在讲；如有字，字体未识别",
+     "主色是橙红约 #F15A24 到深红，底是米白约 #F6EDE4，没有第三套装饰色"
+    ]
+   },
+   "id": "2026-12-01-02",
+   "embed_type": "vimeo",
+   "url": "https://vimeo.com/1251081864",
+   "cover": "covers/2026-12-01/02.jpg"
+  },
+  {
+   "cat": "字体版式 · 代码动画",
+   "tags": [
+    "字体版式",
+    "代码动画",
+    "UI动效"
+   ],
+   "title": "Chande Bootcamp 2026（Awwwards 11-30 当日最佳）",
+   "author": "Kaixa、Huu Phap（设计）× Lumen Studio（开发）",
+   "date": "Awwwards 当日最佳 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/awwwards/status/2127327742001623112"
+    ],
+    [
+     "打开网站 ↗",
+     "https://www.chandebootcamp.com/"
+    ],
+    [
+     "Awwwards ↗",
+     "https://www.awwwards.com/sites/chande-bootcamp-2026"
+    ]
+   ],
+   "good": "16.8 秒官方快剪。深绿底上先出现一条酸绿加载条，拉满后翻成页面顶栏。左侧人像一格格排下来，彩色色块像一列火车斜着擦过，照片跟着换成下一张。后面是日程、手写海报和一句大字：设计不只是职业，也是一种生活方式",
+   "borrow": "加载不要转圈。让进度条涨完后直接变成顶栏；相册切换也不要淡入，用一排色块当车厢斜着擦过去，最后一节就是新照片",
+   "embed": "x:2127327742001623112",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "16.8 秒官方快剪，按抽帧看过画面；完整动效建议打开网站",
+     "正文字体是 Phudu（窄的无衬线），标签是 Geist Mono；页脚版权符号用了 Google Sans Flex",
+     "底是米黄约 #F4F3EB，字是近黑 #0F1513，主色是森林绿 #245535，强调色是酸绿 #68F12B"
+    ]
+   },
+   "id": "2026-12-01-03",
+   "embed_type": "x",
+   "url": "https://x.com/awwwards/status/2127327742001623112",
+   "cover": "covers/2026-12-01/03.jpg"
+  },
+  {
+   "cat": "代码动画 · 3D质感",
+   "tags": [
+    "代码动画",
+    "3D质感",
+    "字体版式"
+   ],
+   "title": "Filip Zrnzević — Photographs（filip.fyi）",
+   "author": "Filip Zrnzević（@filipz）/ GSAP（Site of the Day 介绍）",
+   "date": "GSAP 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/greensock/status/2127391893273338362"
+    ],
+    [
+     "打开网站 ↗",
+     "https://filip.fyi/"
+    ],
+    [
+     "GSAP Showcase ↗",
+     "https://gsap.com/showcase"
+    ]
+   ],
+   "good": "14.4 秒站点片。先是浅色人像和联系方式，照片像被打散的颗粒再聚回来；随后切到深色，山路、雾和树林在网格里滑动，最后停在 filip.fyi。Three.js 做空间，GSAP CustomEase 控制节奏",
+   "borrow": "摄影站不要把照片平铺成九宫格就完了。让上一张图碎成颗粒或雾，再聚成下一张；联系方式和网址只在画面停稳以后再出",
+   "embed": "x:2127391893273338362",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "14.4 秒站点片，按抽帧看过画面",
+     "字体未识别（细的无衬线，联系方式那一行很小）",
+     "一半是浅灰白底，一半是近黑的风景，中间有一层很薄的色散，没有再加霓虹色"
+    ]
+   },
+   "id": "2026-12-01-04",
+   "embed_type": "x",
+   "url": "https://x.com/greensock/status/2127391893273338362",
+   "cover": "covers/2026-12-01/04.jpg"
+  },
+  {
+   "cat": "字体版式 · 片头片尾",
+   "tags": [
+    "字体版式",
+    "片头片尾",
+    "MG"
+   ],
+   "title": "The Linda Hall — Unleash Your Curiosity",
+   "author": "Jekyll（@jekyll.studio）",
+   "date": "X 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/motionimo/status/2127447777839841457"
+    ],
+    [
+     "打开网站 ↗",
+     "https://www.lindahall.org/"
+    ],
+    [
+     "工作室 ↗",
+     "https://www.jekyll.studio/"
+    ]
+   ],
+   "good": "81 秒品牌片。开头是很小的档案照片和一句「这里一直是科学的家」，黑天鹅标志慢慢放大。INTRO 几个字母层层叠出来，然后被一道彩虹色块切开。后面是 UNLEASH YOUR CURIOSITY 大字，夹着天空、手稿、建筑和显微镜照片，最后锁成 THE LINDA HALL",
+   "borrow": "做一个机构或栏目的新名字，先用很小的旧照片把来历说完，再让新标题一层层叠出来；中间用一道色带切开旧与新，不要一上来就全屏大字",
+   "embed": "x:2127447777839841457",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "81.3 秒成片，按抽帧看过画面",
+     "标题是高对比衬线，未识别；品牌公开资料里用的是 BB Modern 和 Suisse Int’l",
+     "黑白档案照片为主，中间有一道紫到绿的彩虹扇形，天鹅标志是纯黑剪影"
+    ]
+   },
+   "id": "2026-12-01-05",
+   "embed_type": "x",
+   "url": "https://x.com/motionimo/status/2127447777839841457",
+   "cover": "covers/2026-12-01/05.jpg"
+  },
+  {
+   "cat": "知识讲解 · 数据可视化",
+   "tags": [
+    "知识讲解",
+    "数据可视化",
+    "3D质感"
+   ],
+   "title": "So You Just Cut A Deep Sea Internet Cable",
+   "author": "Cleo Abram",
+   "date": "YouTube 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/watch?v=IiccMHqXxVo"
+    ]
+   ],
+   "good": "原片约 16 分 16 秒，只下载并抽帧了前 2 分钟。灰色地球上用红线画出海底光缆网，再放大到一根电缆的剖面，标出 STEEL WIRES。中间切 Cleo 出镜，酸绿色大字 HUGE* 和环绕地球的 35X 标注跳出来，下面是潜水员沿着缆线游",
+   "borrow": "讲看不见的基础设施，先在地球或地图上用红线画出整张网，再推近到一根的剖面，用短标签标出最硬的那一层。关键倍数用环绕球体的 3D 字，不要只写在字幕里",
+   "embed": "https://www.youtube-nocookie.com/embed/IiccMHqXxVo?playsinline=1&rel=0",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "原片约 976 秒，只取前 120 秒抽帧看过画面，后面没看，不写后半段节奏",
+     "字体未识别（粗无衬线；HUGE* 是酸绿色）",
+     "主色是海底蓝和地球灰，强调色是缆网红线和酸绿字幕，电缆剖面有一层金属灰"
+    ]
+   },
+   "id": "2026-12-01-06",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/watch?v=IiccMHqXxVo",
+   "cover": "covers/2026-12-01/06.jpg"
+  },
+  {
+   "cat": "知识讲解 · 字体版式",
+   "tags": [
+    "知识讲解",
+    "字体版式",
+    "MG"
+   ],
+   "title": "The Making（Bayeux Tapestry）",
+   "author": "Hocus Pocus Studio（动画导演 Justin Lowings，艺术指导 Theresa Hilsden；客户 The British Museum）",
+   "date": "Motionographer 报道；YouTube 公开版",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/watch?v=NPYXkP1Fb1I"
+    ],
+    [
+     "Motionographer ↗",
+     "https://motionographer.com/news/bayeux-tapestry-comes-to-life-hocus-pocus-studio/"
+    ]
+   ],
+   "good": "约 3 分钟。刺绣上的船、人和马自己动起来。地图上依次叠出 1435、1652、1946、2026，挂毯在英法之间搬来搬去。人物从布里探出头，旁边出现 BISHOP ODO 这样的短标签。布的纹理一直在，新画的补全和原作接在一起",
+   "borrow": "讲一件文物的经历，把它铺在地图上，用年份标签一块块叠上去，让物件自己搬家，不要切一堆空镜。人物一出场就给短名字标签，贴在画面里，不要另开字幕条",
+   "embed": "https://www.youtube-nocookie.com/embed/NPYXkP1Fb1I?playsinline=1&rel=0",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "约 180 秒成片，按抽帧看过画面",
+     "标题和年份标签字体未识别（偏手写衬线和刺绣风大写）",
+     "底是亚麻布色，线是棕红和土黄，地图是灰绿，标签是白底黑字或布上的浅色条"
+    ]
+   },
+   "id": "2026-12-01-07",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/watch?v=NPYXkP1Fb1I",
+   "cover": "covers/2026-12-01/07.jpg"
+  },
+  {
+   "cat": "代码动画 · 3D质感",
+   "tags": [
+    "代码动画",
+    "3D质感",
+    "字体版式"
+   ],
+   "title": "Portfolio Beyond the Interface",
+   "author": "Manoj Kumar（manoj-kumar.dev）",
+   "date": "Orpetron 当日最佳 2026-11-30",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/orpetron/status/2127341512404955180"
+    ],
+    [
+     "打开网站 ↗",
+     "https://manoj-kumar.dev/"
+    ],
+    [
+     "Orpetron ↗",
+     "https://orpetron.com/sites/portfolio-beyond-the-interface/"
+    ]
+   ],
+   "good": "30 秒预览（带 Orpetron 水印，建议打开网站看）。镜头从樱花和草地里的旧照片推到一座带穹顶的房子，再走进夜色里的教堂。字写在风景上：I build the systems behind the products people use。最后切到 MOVEIT 项目页",
+   "borrow": "个人作品集不必一上来就摊一排项目卡片。先用一段可以走进去的 3D 风景把人带到屋里，字写在景物上，走到项目跟前再切界面",
+   "embed": "x:2127341512404955180",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "30 秒预览，按抽帧看过画面；预览带 Orpetron 水印",
+     "字体未识别（细的衬线或无衬线，叠在风景上）",
+     "白天是草绿和樱花粉，夜里是冷灰和教堂里的暖黄窗光"
+    ]
+   },
+   "id": "2026-12-01-08",
+   "embed_type": "x",
+   "url": "https://x.com/orpetron/status/2127341512404955180",
+   "cover": "covers/2026-12-01/08.jpg"
+  }
+ ],
+ "cut_title": "今天看过但没选",
+ "cut": [
+  {
+   "title": "notch light up",
+   "author": "60fps（@60fpsdesign）× @a_cucos",
+   "link": "https://x.com/60fpsdesign/status/2127618392127689029",
+   "why": "只有 1.3 秒，刘海亮成手电筒再打勾，可学的太少"
+  },
+  {
+   "title": "selected trail micro animation",
+   "author": "60fps（@60fpsdesign）× Aave",
+   "link": "https://x.com/60fpsdesign/status/2127334923082342551",
+   "why": "图标选中拖尾在抽帧里几乎看不清，偏常规微交互"
+  },
+  {
+   "title": "editions scrapbook: konami guitar",
+   "author": "jhey（@jh3yy）",
+   "link": "https://x.com/jh3yy/status/2127640345668448498",
+   "why": "作者标明是 editions scrapbook，把旧交互再剪了一遍，不是新作"
+  },
+  {
+   "title": "Storfund",
+   "author": "Fhoke",
+   "link": "https://x.com/orpetron/status/2127341577806680100",
+   "why": "常规金融企业站滚动展示，动效和版式没有突出手法"
+  },
+  {
+   "title": "Captain Itch",
+   "author": "SuperBlimp / Antonio Milo（客户 Elanco Advantage）",
+   "link": "https://www.youtube.com/watch?v=tPkw0UCGckU",
+   "why": "下载失败；从介绍看是 3D 卡通角色广告，接近「不要精修 3D 卡通角色」"
+  },
+  {
+   "title": "Broomsticks on Broadway",
+   "author": "Gordon Howie",
+   "link": "https://www.youtube.com/watch?v=tX5sVsfqzj4",
+   "why": "3D 卡通女巫短片，接近排除项，也不是能直接借到讲解或片头里的手法"
+  },
+  {
+   "title": "Where Did My Diamond Go?",
+   "author": "Marie Lavis（音乐 Jacob Collier）",
+   "link": "https://www.youtube.com/watch?v=E2BfhoLtkyQ",
+   "why": "很粗的线描独立短片，不符合精致商业感"
+  },
+  {
+   "title": "What’s living in this Home Depot pond?",
+   "author": "Vox（Neel Dhanesha）",
+   "link": "https://www.youtube.com/watch?v=C_gsFUPacgg",
+   "why": "口播加实拍纪录，几乎没有可学的动效或转场"
+  },
+  {
+   "title": "iPhone 18 Pro Max: New Pro camera and the longest battery life ever in an iPhone",
+   "author": "Apple（片中出现 T-Mobile）",
+   "link": "https://www.youtube.com/watch?v=44U6BDnqBko",
+   "why": "拍摄现场的广告花絮，属于不收的拍摄过程内容"
+  },
+  {
+   "title": "All Better, Thanks For Asking",
+   "author": "Jim Stoten",
+   "link": "https://vimeo.com/1229090798",
+   "why": "个人插画短片，扁平、独立手作感强"
+  },
+  {
+   "title": "Todos los futuros（补课候选，2024）",
+   "author": "Bárbara Cerro / Autour de Minuit & Oniro Cine",
+   "link": "https://vimeo.com/channels/staffpicks/1250654901",
+   "why": "2024 艺术短片，今年新片已够 8 条，不拿来补课"
+  },
+  {
+   "title": "Bayeux Tapestry 系列另一条（70 Metres 等）",
+   "author": "Hocus Pocus Studio / The British Museum",
+   "link": "https://www.youtube.com/watch?v=VCeydlr3Nww",
+   "why": "和入选的 The Making 是同一组委托，避免重复"
+  }
+ ],
+ "deep": {
+  "kicker": "今日细拆 · 片头片尾",
+  "toc": "细拆：BUCK NodeFest 开场片——别把人名贴在画面外面，让字成为场景的一部分",
+  "title": "130 秒：人名不要统一做左下角贴片。有的字当 3D 建筑钻过去，有的让小人坐在字上",
+  "flag": "【看过视频】",
+  "lede": "今天周二，按轮换拆片头。BUCK 悉尼给澳大利亚动效大会 NodeFest 2026（Handmade Edition）做的开场片，看片工具完整看完 129.8 秒。一个很小的人走在巨大的圆角色块里，几乎被形状吞掉。八位讲者的名字每场写法都不同：有的是厚块字，有的字母散落，有的是可以穿过去的建筑，有的是绿色气球字。配乐是 Otis。字体未识别。看片工具听不到声音，所以不写卡点。",
+  "links": [
+   [
+    "看 Vimeo ↗",
+    "https://vimeo.com/1249503091"
+   ],
+   [
+    "Motionographer ↗",
+    "https://motionographer.com/quickie/buck-nodefest-opening-titles-handmade-edition-2/"
+   ],
+   [
+    "活动页 ↗",
+    "https://www.nodefest.com.au/"
+   ]
+  ],
+  "blocks": [
+   {
+    "h": "结构（129.8 秒，时间点按画面节拍大约到秒）",
+    "ul": [
+     "0:00–0:11 开场。小人站在一块彩色方块里，镜头不停往后拉，方块外面是八边形，再外面是菱形，最后拉开成一张很满的平面。小人在形状上跑",
+     "0:11–0:27 一次硬切，画面突然变干净。小人走向一颗大红球，两块蓝色药丸把它挤进线框里，球再炸成一丛橙色气球，把小人几乎吞掉",
+     "0:27–0:32 气球撑满镜头，弹成平面。后面出现厚块字 Josh Edwards，闪亮的金币从上面掉下来",
+     "0:32–0:46 镜头钻进一枚金币，沿着一排放好的金币往前走，停在一枚套着钻石的金币环上，小人坐在环里。两张人名卡从两侧滑进来（Robertino / Dulce）",
+     "0:46–0:58 一块方体落下，两只红蓝手臂把它挤成一只花瓶，再一道色带给花瓶画上横条纹",
+     "0:58–1:12 一只大手擦过画面，变成散落的扁平圆片，Jordan Howes 的字母分开放在圆片上。两只蓝手臂一抹，扁圆变成厚厚的 3D 笔触，小人从笔触里飞过去",
+     "1:12–1:22 镜头从笔触里拉出，Peter Nizic 的大字变成可以跑的建筑，一条彩带从字母空洞里穿过去，小人沿着彩带走，再掉进白色泡泡里，落在一颗几何宝石上",
+     "1:22–1:29 宝石压扁，Luke Malcolm 的彩色字铺在扁形状上。两块蓝板把形状挤爆，变成糖果和星星",
+     "1:29–1:36 紫色底上，Jonathan Pui 的白色齿边字飘在糖果之间，像剪纸",
+     "1:36–1:44 画面暗下来，小人爬上岩石，Bonnie Taylor Forsyth 的白字平贴在左上角，和 3D 岩石分开",
+     "1:44–1:56 岩石碎开，变成柔软的珊瑚状色块。镜头往前推，停在绿色气球字 Mathijs Luijten 上，小人坐在字上",
+     "1:56–2:10 整场迅速缩小，原来它只是另一场里面的一个小盒子。这样连着往外拉好几层，收到一个点，最后停在 NodeFest / BUCK 的标志上"
+    ]
+   },
+   {
+    "h": "节奏",
+    "p": "一共大约 130 秒，每场人名大概占 6 到 14 秒，够把一种新的字和形状关系看完，再换下一场。开头 11 秒一直在往后拉，把「小人很小、世界很大」先说清楚。11 秒那一次硬切是全片少有的停顿，之后转场都比较慢，一次大约 2 到 4 秒。结尾的套盒往外拉用了十来秒，让标志有时间停住。"
+   },
+   {
+    "h": "转场",
+    "p": "主转场不是淡入。橙色气球胀到堵住镜头，再弹成下一场；两块形状从两边挤过来，把当前场景压没，再松开变成新东西；或者一只大手从镜头前擦过去。全片几乎只有 0:11 那一次硬切，用来把热闹的开场洗成一张干净的白底。人名出场也没有统一动作：有的滑入，有的散落，有的本来就是房子。"
+   },
+   {
+    "h": "字、颜色和立体感",
+    "ul": [
+     "字体未识别。Josh Edwards 是厚重的切角块字，站在金币后面；Jordan Howes 是细的无衬线，字母拆开分到各个圆片上；Peter Nizic 是巨大的立体字，当建筑用；Jonathan Pui 是白色齿边，像剪纸；Mathijs Luijten 是绿色气球字，可以坐；Bonnie Taylor Forsyth 是少数贴在画面上层的扁平白字",
+     "颜色很满，红、蓝、橙、紫、绿都会出现，但材料统一：看起来像哑光黏土、软塑料，或厚厚的亮面颜料，不是仿真金属",
+     "灯光很软，几乎没有硬阴影。整片有一层很淡的纸质颗粒，把扁平的圆片和立体的笔触粘在同一个世界里。没有廉价光斑，闪闪的星星也是平的四角闪"
+    ],
+    "chips": [
+     [
+      "#E23B2C",
+      "大红球 / 块字"
+     ],
+     [
+      "#3B5BDB",
+      "蓝手臂、蓝药丸"
+     ],
+     [
+      "#F07828",
+      "橙色气球"
+     ],
+     [
+      "#5BBF4A",
+      "绿色气球字"
+     ],
+     [
+      "#6B3FA0",
+      "紫色糖果场"
+     ],
+     [
+      "#F4F0E8",
+      "干净场的浅底"
+     ]
+    ]
+   },
+   {
+    "h": "怎么复现，以及在鱼知道里怎么用",
+    "p": "不一定要做成这么满的 3D。先记住一条：人名或章节名不要每场都放在同一个角落。做片头或章节卡时，准备两三种关系——字在物体后面、字散在几个形状上、字是可以走过去的立体块、字是可以停靠的道具。小人（或一个小图标）负责指出「请看这里」，并在字出现时停住。\n\n转场用「挡住再换」：用两块色板从两边挤到中间，挡住的时候把下一场换好，再拉开；或者让一个形状胀满屏幕再弹开。整片加一层很淡的颗粒，2D 和 3D 就会像同一张纸上的东西。\n\n比如做一期人物介绍或工具清单：不要八个人用同一张左下角姓名条。第一个名字从道具后面露出来，第二个把字母拆开放到几张卡片上，第三个把字母做成可以走进去的门。同一条片子里换两三种就够了，不必八场全不同。"
+   }
+  ]
+ },
+ "date": "2026-12-01",
+ "kind": "daily",
+ "slug": "2026-12-01"
+}

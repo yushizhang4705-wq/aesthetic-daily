@@ -5062,5 +5062,132 @@
    "转场"
   ],
   "cat": "片头片尾 · 字体版式"
+ },
+ {
+  "id": "2026-12-01-01",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i1",
+  "title": "NodeFest 2026 Opening Titles: Handmade Edition",
+  "author": "BUCK Sydney（配乐 Otis）",
+  "url": "https://vimeo.com/1249503091",
+  "embed": "https://player.vimeo.com/video/1249503091",
+  "tags": [
+   "片头片尾",
+   "字体版式",
+   "3D质感"
+  ],
+  "cat": "片头片尾 · 字体版式"
+ },
+ {
+  "id": "2026-12-01-02",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i2",
+  "title": "Cultivate the UPSIDE of Chicken",
+  "author": "Noma Bar（设计/插画）× Ale Pixel（Alejo Accini，动画）/ Dutch Uncle（客户 UPSIDE Foods）",
+  "url": "https://vimeo.com/1251081864",
+  "embed": "https://player.vimeo.com/video/1251081864",
+  "tags": [
+   "MG",
+   "知识讲解"
+  ],
+  "cat": "MG · 知识讲解"
+ },
+ {
+  "id": "2026-12-01-03",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i3",
+  "title": "Chande Bootcamp 2026（Awwwards 11-30 当日最佳）",
+  "author": "Kaixa、Huu Phap（设计）× Lumen Studio（开发）",
+  "url": "https://x.com/awwwards/status/2127327742001623112",
+  "embed": "x:2127327742001623112",
+  "tags": [
+   "字体版式",
+   "代码动画",
+   "UI动效"
+  ],
+  "cat": "字体版式 · 代码动画"
+ },
+ {
+  "id": "2026-12-01-04",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i4",
+  "title": "Filip Zrnzević — Photographs（filip.fyi）",
+  "author": "Filip Zrnzević（@filipz）/ GSAP（Site of the Day 介绍）",
+  "url": "https://x.com/greensock/status/2127391893273338362",
+  "embed": "x:2127391893273338362",
+  "tags": [
+   "代码动画",
+   "3D质感",
+   "字体版式"
+  ],
+  "cat": "代码动画 · 3D质感"
+ },
+ {
+  "id": "2026-12-01-05",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i5",
+  "title": "The Linda Hall — Unleash Your Curiosity",
+  "author": "Jekyll（@jekyll.studio）",
+  "url": "https://x.com/motionimo/status/2127447777839841457",
+  "embed": "x:2127447777839841457",
+  "tags": [
+   "字体版式",
+   "片头片尾",
+   "MG"
+  ],
+  "cat": "字体版式 · 片头片尾"
+ },
+ {
+  "id": "2026-12-01-06",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i6",
+  "title": "So You Just Cut A Deep Sea Internet Cable",
+  "author": "Cleo Abram",
+  "url": "https://www.youtube.com/watch?v=IiccMHqXxVo",
+  "embed": "https://www.youtube-nocookie.com/embed/IiccMHqXxVo?playsinline=1&rel=0",
+  "tags": [
+   "知识讲解",
+   "数据可视化",
+   "3D质感"
+  ],
+  "cat": "知识讲解 · 数据可视化"
+ },
+ {
+  "id": "2026-12-01-07",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i7",
+  "title": "The Making（Bayeux Tapestry）",
+  "author": "Hocus Pocus Studio（动画导演 Justin Lowings，艺术指导 Theresa Hilsden；客户 The British Museum）",
+  "url": "https://www.youtube.com/watch?v=NPYXkP1Fb1I",
+  "embed": "https://www.youtube-nocookie.com/embed/NPYXkP1Fb1I?playsinline=1&rel=0",
+  "tags": [
+   "知识讲解",
+   "字体版式",
+   "MG"
+  ],
+  "cat": "知识讲解 · 字体版式"
+ },
+ {
+  "id": "2026-12-01-08",
+  "date": "2026-12-01",
+  "kind": "daily",
+  "report": "reports/2026-12-01.html#i8",
+  "title": "Portfolio Beyond the Interface",
+  "author": "Manoj Kumar（manoj-kumar.dev）",
+  "url": "https://x.com/orpetron/status/2127341512404955180",
+  "embed": "x:2127341512404955180",
+  "tags": [
+   "代码动画",
+   "3D质感",
+   "字体版式"
+  ],
+  "cat": "代码动画 · 3D质感"
  }
 ]
