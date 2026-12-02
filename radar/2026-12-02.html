@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鱼知道 · X 每日 AI 选题雷达 · 2026-12-02</title>
+<base target="_blank">
+<style>
+body{margin:0;font:16px/1.65 -apple-system,"PingFang SC",sans-serif;background:#f6f5f2;color:#1b1b1b}
+main{max-width:720px;margin:auto;padding:20px 16px 64px}
+h1{font-size:22px;margin:8px 0 4px}
+h2{margin:28px 0 10px;font-size:18px}
+.sub,.note{color:#666;font-size:14px}
+.note{background:#fff;padding:12px 14px;border-radius:10px;margin:12px 0 8px}
+.it{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0001}
+.it h3{margin:0 0 8px;font-size:17px}
+.row{margin:8px 0;font-size:15px}
+.k{color:#888;font-size:13px;margin-right:4px}
+.tag{display:inline-block;font-size:12px;color:#b5542c;font-weight:600;background:#f8efe8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.meta{font-size:13px;color:#888;margin:0 0 16px}
+a{color:#1d6fd6}
+.sec{font-size:13px;color:#888;margin:16px 0 8px}
+.post{border:1px solid #e3e1db;border-radius:12px;padding:4px 8px;margin-top:10px;overflow:hidden}
+footer{margin-top:28px;font-size:13px;color:#888}
+@media(prefers-color-scheme:dark){
+  body{background:#141414;color:#e8e8e8}
+  .it,.note{background:#1f1f1f}
+  .sub,.note,.meta,footer,.sec,.k{color:#aaa}
+  .post{border-color:#333}
+  .tag{background:#3a2a22;color:#e0b08a}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="./">日期列表</a></p>
+<h1>鱼知道 · X 每日 AI 选题雷达</h1>
+<p class="meta">2026-12-02　北京时间 17:45 窗口　·　抓取 17:46–17:51</p>
+
+<div class="note">
+配置已从 Mac 实时拉取，只抓 34 个核心号；月度 9 个号未进本次抓取。aihot 未启用。未跑网页反馈同步，无推文或回复成品草稿，未自动发帖。<br><br>
+过去 24 小时，官方 10 个号有 4 条线——<a href="https://x.com/OpenAI/status/2127923202923860274">@OpenAI</a> 发布面向网络安全团队的 GPT-6.2 Cyber，并提供合计最多 2500 万美元的 AWS 额度（符合条件的关键行业 AWS 客户每户最多 5 万美元，用于 Daybreak 模型，2027 年 3 月 31 日到期；该模型在 Bedrock 上仍写「即将上线」），普通个人套餐用不上，未进清单 A；<a href="https://x.com/GoogleDeepMind/status/2127810443485851867">@GoogleDeepMind</a> 发布给科研筛药用的开源模型 CellGemma，未收；@GeminiApp 发了 11 月功能回顾；@Alibaba_Qwen 发了社区点赞纪录和语音合成榜单，未收。@AnthropicAI、@claudeai、@GoogleAIStudio、@grok、@deepseek_ai、@Kimi_Moonshot 窗口内未见原创。引用源里 @karpathy、@OfficialLoganK 未见原创；池子 C 的 @huangtongxueh 未见原创。亚马逊开源编程模型 Ergo（最小权重约 626GB，不是个人电脑能跑）偏开发者，未收。Apple Watch 版 Claude 已在<a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">帮助中心</a>写明（watchOS 26、免费和付费都能用），热度一般，未进清单 A。关键词跑了中文「套餐/额度」和「工作流/提示词」两组，未发现必须另升清单 A 的条目；其余四组未跑。已排除 Qwen4 开源型号泄露（仓库提交已 404，待证）、跨区注册和短信风控类帖，以及融资人事和纯跑分。
+</div>
+
+<h2>清单 A　今日可发 / 可引用素材</h2>
+
+<div class="it">
+<h3>1）Grok Bot 改成「有事再开工」，不用再按时去空转问一句有没有新消息</h3>
+<p class="row"><span class="k">原帖</span><a href="https://x.com/bot/status/2127825509849743636">官方 @bot</a>（12-02 02:01 北京时间；抓取时约 307.1 万浏览、1.03 万赞、4876 藏、2796 评）。中文说明：<a href="https://x.com/xiaohu/status/2127898195640607045">小互 @xiaohu</a>（12-02 06:50 北京时间；抓取时约 6.14 万浏览、245 赞、226 藏、55 评、3 引）。</p>
+<p class="row"><span class="k">核实</span><a href="https://x.com/bot/status/2127825509849743636">官方说明</a>写的是：有事件就立刻开工，不必再按时间表轮询应用。<a href="https://docs.x.ai/grok-bot/skills-routines-and-automations">xAI 文档</a>把做法写清了：把 routine 的触发改成「有新事件再跑」，例如 Slack、GitHub、Linear、邮件或 webhook；只处理设定之后的新事件，以前的旧消息不会补跑。文档也提醒，不要宽泛地监听「每一条新消息」，那样会吵、也更费用量。小互说的省用量，指的是不再为了问一句「有没有新消息」而定时空跑；不是所有 Bot 都自动改掉了，要自己把触发改成事件。</p>
+<p class="row"><span class="k">切角</span>原创图文。开头可从「以前让助手每 10 分钟去邮箱看一眼，现在有信才按门铃」切入，讲清要自己改 routine 触发，以及别把监听范围开得太宽。</p>
+<div class="post"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://x.com/bot/status/2127825509849743636"></a></blockquote></div>
+</div>
+
+<div class="it">
+<h3>2）Claude Code 的 100 万窗口还在，但默认会提前在大约 40 万处压缩，为的是长会话少烧额度</h3>
+<p class="row"><span class="k">原帖</span><a href="https://x.com/lydiahallie/status/2127937350835806672">Claude Code 团队 Lydia Hallie @lydiahallie</a>（12-02 09:26 北京时间；抓取时约 17.53 万浏览、2139 赞、632 藏、225 评）。中文转述：<a href="https://x.com/dotey/status/2127946475652968733">宝玉 @dotey</a>（12-02 10:02 北京时间；抓取时约 2.08 万浏览、75 赞、19 藏、64 评、3 转、5 引）。</p>
+<p class="row"><span class="k">核实</span>Lydia 写明，多数 1M 模型的默认自动压缩改成约 400k，长会话能少花额度；要保留完整 1M，可运行 <code>/autocompact 1m</code>，或到 /config 里改。<a href="https://code.claude.com/docs/en/model-config">官方模型配置文档</a>写得更细：当前自带 1M 窗口的模型（如 Fable、Sonnet 5 及之后、Haiku 5.5、Opus 4.7 及之后），<code>auto</code> 默认是 400k，压缩实际大约在 367k 处触发；改成 <code>/autocompact 1M</code> 后，会记住这个模型之后的会话，压缩大约改到 967k 处。变的是默认何时压缩，不是窗口被砍掉。</p>
+<p class="row"><span class="k">切角</span>原创图文。开头可从「不是 100 万上下文没了，是默认会提前压缩，好少花额度」切入，把 <code>/autocompact 1m</code> 和谁适用一句话说清。</p>
+<div class="post"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://x.com/lydiahallie/status/2127937350835806672"></a></blockquote></div>
+</div>
+
+<div class="it">
+<h3>3）Seedance Space：能生成可走进去的沉浸视频，但官方说的是 180 度，而且要戴 PICO 头显<span class="tag">可同步拍 60s 短视频</span></h3>
+<p class="row"><span class="k">原帖</span><a href="https://x.com/xiaohu/status/2128033764140044586">小互 @xiaohu</a>（12-02 15:49 北京时间；抓取时约 1.61 万浏览、96 赞、39 藏、30 评、9 转、2 引）。</p>
+<p class="row"><span class="k">核实</span><a href="https://tech.ifeng.com/c/8yWscKw8qPY">凤凰网科技</a>报道，字节跳动 12 月 2 日在 PICO Space Pro 发布会上推出 Seedance Space，并集成进当天开售的这款头显；基于 Seedance 模型，支持 180° 3D 沉浸式视频生成，官方说法是「随手生成、抬脚就走进去」。会上还说，当天上线 3000 分钟优质 Seedance 视频，之后每天再更新 60 分钟，并会把《黑镜》做成 VR 版。小互写成「3D 可交互的 360 度环绕世界」，和发布会报道的 180°、头显观看不一致。本次未在 PICO 或 Seed 官网产品页逐条对上同一套数字，头显售价和手机端能不能用，先以官方店铺和产品页为准。</p>
+<p class="row"><span class="k">切角</span>原创图文（平面视频和头显里的 180° 画面对比清楚，适合拍 60 秒）。开头可从「不是手机上随手生成一个能走进去的 360 度世界」切入，先对照效果，再讲清 180° 和要戴头显这两个门槛。</p>
+<div class="post"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://x.com/xiaohu/status/2128033764140044586"></a></blockquote></div>
+</div>
+
+<h2>清单 B　今日可互动靶子</h2>
+
+<p class="sec">中文大号栏（最多 1 条）</p>
+<div class="it">
+<h3>无</h3>
+<p class="row">17:45 前 1 小时内，监控表中文 8 号没有「回复少于 30」的新帖（@lxfater 16:41 的 Unlimited SVG 跟帖刚过窗口，未硬塞）。</p>
+</div>
+
+<p class="sec">池子 C（4 条，均为 6 小时内且回复少于 20）</p>
+<div class="it">
+<h3>1）<a href="https://x.com/gbroai/status/2128051398965370932">狗哥 @gbroai：AI 帮我剪的商单，居然一遍过了</a></h3>
+<p class="row">12-02 16:59 发；抓取时约 706 浏览、4 赞、1 藏、9 条回复</p>
+<p class="row"><span class="k">痛点</span>有人问口播怎么搞定；也有人猜品牌方可能也在用 AI 审片，或建议额度够就让 Agent 出几个风格再挑。可问他模仿的是自己以前哪条成片、口播和画面是一起生成还是分开接的。</p>
+</div>
+<div class="it">
+<h3>2）<a href="https://x.com/FiniYang/status/2128056742613516724">FiniYang @FiniYang：《山河造物志》上线全球许愿榜</a></h3>
+<p class="row">12-02 17:20 发；抓取时约 213 浏览、4 赞、3 藏、5 条回复</p>
+<p class="row"><span class="k">痛点</span>有人已经在许愿乐山、世界之窗、拉萨；也有人觉得用投票决定下一座地标这个点子好。可提名一个具体地标，或问票数到多少会开始做。</p>
+</div>
+<div class="it">
+<h3>3）<a href="https://x.com/double_burger_2/status/2127999848616276429">Leo @double_burger_2：让网页不再一股模板味的开源设计 Skills</a></h3>
+<p class="row">12-02 13:34 发；抓取时约 3492 浏览、38 赞、61 藏、4 条回复</p>
+<p class="row"><span class="k">痛点</span>有人问第 3 条「专治模板味」改完后，最明显的变化是版式节奏还是配色；也有人说翻车往往不是没装 Skill，而是只给「要高级」这种虚词，要换成能逐项核对的硬规则。可从「先定一条硬规则再装 Skill」切入。</p>
+</div>
+<div class="it">
+<h3>4）<a href="https://x.com/MarkBaii/status/2128015160417939703">Mark @MarkBaii：叶师傅这篇 AI 视频剪辑教程到了百万浏览</a></h3>
+<p class="row">12-02 14:35 发；抓取时约 682 浏览、6 赞、1 藏、5 条回复</p>
+<p class="row"><span class="k">痛点</span>有人喊「五千字又得熬夜啃了」；也有人说要去认真看。可问这篇里对视频剪辑最值得先做的一步是哪条，别一上来就啃完全文。</p>
+</div>
+
+<p class="note">@Sryms23 近 24 小时新提及：<a href="https://x.com/E20485788/status/2128004499180560607">@E20485788「来串门回访了友友」</a>（12-02 13:53 北京时间）</p>
+<footer>内部稿，不自动发帖或回复。页面：<a href="https://yushizhang4705-wq.github.io/aesthetic-daily/radar/2026-12-02.html">当天网页</a> · <a href="https://yushizhang4705-wq.github.io/aesthetic-daily/radar/">日期列表</a></footer>
+</main>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>
