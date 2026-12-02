@@ -5189,5 +5189,100 @@
    "字体版式"
   ],
   "cat": "代码动画 · 3D质感"
+ },
+ {
+  "id": "2026-12-02-01",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i1",
+  "title": "iPhone 17 Pro TNS",
+  "author": "Tense / Visual Tense（Kiseong Jeong；配乐 Solter / Gaspard Caens）",
+  "url": "https://vimeo.com/1251585550",
+  "embed": "https://player.vimeo.com/video/1251585550",
+  "tags": [
+   "3D质感",
+   "转场",
+   "MG"
+  ],
+  "cat": "3D质感 · 转场"
+ },
+ {
+  "id": "2026-12-02-02",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i2",
+  "title": "depth maps / spotlight（Nimbus 4s 卡片）",
+  "author": "jhey（@jh3yy）",
+  "url": "https://x.com/jh3yy/status/2127591669562519569",
+  "embed": "x:2127591669562519569",
+  "tags": [
+   "代码动画",
+   "UI动效",
+   "3D质感"
+  ],
+  "cat": "代码动画 · UI动效"
+ },
+ {
+  "id": "2026-12-02-03",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i3",
+  "title": "Plastic Human",
+  "author": "Bohdan Ratiiev（@bohdan_ratiiev）",
+  "url": "https://x.com/greensock/status/2127811774871437655",
+  "embed": "x:2127811774871437655",
+  "tags": [
+   "字体版式",
+   "数据可视化",
+   "代码动画"
+  ],
+  "cat": "字体版式 · 数据可视化"
+ },
+ {
+  "id": "2026-12-02-04",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i4",
+  "title": "FORM — Plane & Point",
+  "author": "Hridoy（@hridoycraftt）",
+  "url": "https://x.com/hridoycraftt/status/2127991492560240703",
+  "embed": "x:2127991492560240703",
+  "tags": [
+   "字体版式",
+   "代码动画"
+  ],
+  "cat": "字体版式 · 代码动画"
+ },
+ {
+  "id": "2026-12-02-05",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i5",
+  "title": "Something Is Very Wrong Inside Neptune",
+  "author": "Kurzgesagt – In a Nutshell",
+  "url": "https://www.youtube.com/watch?v=or7HNFrK3Lg",
+  "embed": "https://www.youtube-nocookie.com/embed/or7HNFrK3Lg?playsinline=1&rel=0",
+  "tags": [
+   "知识讲解",
+   "MG",
+   "3D质感"
+  ],
+  "cat": "知识讲解 · MG"
+ },
+ {
+  "id": "2026-12-02-06",
+  "date": "2026-12-02",
+  "kind": "daily",
+  "report": "reports/2026-12-02.html#i6",
+  "title": "The Decay of the National Park Service",
+  "author": "Wendover Productions",
+  "url": "https://www.youtube.com/watch?v=uyCqyj-MDNg",
+  "embed": "https://www.youtube-nocookie.com/embed/uyCqyj-MDNg?playsinline=1&rel=0",
+  "tags": [
+   "知识讲解",
+   "数据可视化",
+   "剪辑节奏"
+  ],
+  "cat": "知识讲解 · 数据可视化"
  }
 ]

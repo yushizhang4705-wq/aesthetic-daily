@@ -1,0 +1,392 @@
+{
+ "kicker": "审美日报",
+ "title": "2026-12-02 审美日报",
+ "flag": "【看过画面（抽帧）】",
+ "note": "今天周三，按轮换本该拆口播包装，但当天没有合格的口播包装作品，改拆 Visual Tense 的 iPhone 17 Pro TNS：37 秒个人研发产品片，零件自己装回去，外壳变成透明壳。看片工具已完整看完。国外信源扫过之后，合格新作 6 条，不够 10 条，不硬凑。赞、踩和评论与上次一致，没有新的反馈要记。",
+ "sources": "X（@60fpsdesign、@jh3yy、@codrops、@awwwards、@greensock、@motionimo、@orpetron、@emilkowalski、@dom_meszaros、@raunofreiberg、@buck_design，以及 motion design / Three.js / kinetic typography / explainer 关键词搜索）、Codrops、Awwwards、GSAP、Motionographer、Stash、Vimeo Staff Picks、It's Nice That、YouTube（Kurzgesagt、TED-Ed、Cleo Abram、Vox、Bloomberg、MKBHD、Johnny Harris、Wendover、Apple、3Blue1Brown 等）",
+ "items": [
+  {
+   "cat": "3D质感 · 转场",
+   "tags": [
+    "3D质感",
+    "转场",
+    "MG"
+   ],
+   "title": "iPhone 17 Pro TNS",
+   "author": "Tense / Visual Tense（Kiseong Jeong；配乐 Solter / Gaspard Caens）",
+   "date": "Vimeo / Stash 2026-12-01",
+   "flag": "【看过视频】",
+   "links": [
+    [
+     "看 Vimeo ↗",
+     "https://vimeo.com/1251585550"
+    ],
+    [
+     "Stash 报道 ↗",
+     "https://www.stashmedia.tv/suddenly-the-iphone-17-pro-feels-impossibly-cool/"
+    ]
+   ],
+   "good": "37 秒个人研发片，看片工具完整看完。先是摄像头模组的剪影，顶光一扫才露出磨砂背板。零件自己滑进去，两把细螺丝刀从上方伸进来；外壳变成厚厚的透明壳，里面的模组、电池和排线都看得见。微距镜头沿着金属壳滑到镜片弧面，最后一只手托住整机，画面熄掉，留下白色苹果标志",
+   "borrow": "讲一个产品的结构，不要一上来就把整机摆好。先给关键部件一个剪影，再让零件自己装回去；中间用一层透明外壳把内部露出来。镜头顺着材质滑过去，切下一场。下面有细拆",
+   "embed": "https://player.vimeo.com/video/1251585550",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "37 秒成片，看片工具完整看过；时间点按画面节拍大约到秒。看片工具听不到声音，不写卡点秒数",
+     "几乎没有字幕。零件排线上有极小的 Apple Inc. 字样，字体未识别。结尾只有白色苹果标志",
+     "主色是冷灰、白和黑，只有一层 X 光透视里出现虹彩渐变。灯光偏冷、软，大多数镜头焦点很深，只有镜片微距用了浅景深",
+     "材质是磨砂金属、镜片玻璃和透明外壳，没有廉价光斑和粒子炫技"
+    ]
+   },
+   "id": "2026-12-02-01",
+   "embed_type": "vimeo",
+   "url": "https://vimeo.com/1251585550",
+   "cover": "covers/2026-12-02/01.jpg"
+  },
+  {
+   "cat": "代码动画 · UI动效",
+   "tags": [
+    "代码动画",
+    "UI动效",
+    "3D质感"
+   ],
+   "title": "depth maps / spotlight（Nimbus 4s 卡片）",
+   "author": "jhey（@jh3yy）",
+   "date": "X 2026-12-01",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/jh3yy/status/2127591669562519569"
+    ]
+   ],
+   "good": "27.5 秒。黑底网格上是一张运动鞋卡片：Volar Nimbus 4s，$189。旁边翻出一张灰白的深度图，手写标注 depth maps，右上角是 Spotlight Config。卡片被聚光灯切开，鞋面、侧面和鞋底一层层错开，像把产品拆开给你看结构",
+   "borrow": "产品卡片不要只会左右滑。先做一张深度图，再用一束光把图层切开，让鞋面、侧面、鞋底错开一点。讲解结构的时候，比平面图更清楚",
+   "embed": "x:2127591669562519569",
+   "media": {
+    "ratio": "s",
+    "notes": [
+     "27.5 秒成片，按抽帧看过画面",
+     "卡片上的字是无衬线，字体未识别；depth maps 是手写标注",
+     "底是近黑，卡片是深灰，鞋有一点红，深度图是灰白"
+    ]
+   },
+   "id": "2026-12-02-02",
+   "embed_type": "x",
+   "url": "https://x.com/jh3yy/status/2127591669562519569",
+   "cover": "covers/2026-12-02/02.jpg"
+  },
+  {
+   "cat": "字体版式 · 数据可视化",
+   "tags": [
+    "字体版式",
+    "数据可视化",
+    "代码动画"
+   ],
+   "title": "Plastic Human",
+   "author": "Bohdan Ratiiev（@bohdan_ratiiev）",
+   "date": "GSAP 当日最佳 2026-12-01",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/greensock/status/2127811774871437655"
+    ],
+    [
+     "打开网站 ↗",
+     "https://plastichuman.org/"
+    ],
+    [
+     "GSAP Showcase ↗",
+     "https://gsap.com/showcase"
+    ]
+   ],
+   "good": "9.6 秒站点快剪。白底上只有一种克莱因蓝：左边是很大的 Plastic Human，右边是人的侧面剪影，肺和血液的位置用短线标出来。剪影碎成粒子，变成一瓶水上的 240,000、一杯茶上的 11.6、再变成 700,000 根纤维。颜色从头到尾不加第三种",
+   "borrow": "讲一组吓人的数字，不要每页换一套图表。先定一种强调色和一个剪影，让同一个形碎开、聚成瓶子或杯子，数字直接写在图形上，短标签标出部位",
+   "embed": "x:2127811774871437655",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "9.6 秒官方快剪，按抽帧看过画面；完整交互请打开网站",
+     "标题字体未识别（紧凑的无衬线，字重很重）；标注是细无衬线，未识别",
+     "只有白底和克莱因蓝约 #2B4CFF，数字和剪影共用这一个蓝"
+    ]
+   },
+   "id": "2026-12-02-03",
+   "embed_type": "x",
+   "url": "https://x.com/greensock/status/2127811774871437655",
+   "cover": "covers/2026-12-02/03.jpg"
+  },
+  {
+   "cat": "字体版式 · 代码动画",
+   "tags": [
+    "字体版式",
+    "代码动画"
+   ],
+   "title": "FORM — Plane & Point",
+   "author": "Hridoy（@hridoycraftt）",
+   "date": "X 2026-12-02",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/hridoycraftt/status/2127991492560240703"
+    ],
+    [
+     "打开网站 ↗",
+     "https://hridoy.pro/live/form/"
+    ]
+   ],
+   "good": "59.8 秒。页面被放在木架子上的显示器里。红字写 MOST LAYOUTS FAIL QUIETLY，有几个字母从句子里掉下来，在空白处变成 M、T、I、D。后面切到黑白的点、线、面和 SYSTEMS 03，最后锁成大红底上的 FORM",
+   "borrow": "讲版式问题，让字母从原句里掉出来，掉在空白处变成新的词或图形。标题不要整句淡入，让字自己离开原来的位置",
+   "embed": "x:2127991492560240703",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "59.8 秒预览，按抽帧看过画面；预览把网页放在真实显示器里",
+     "标题字体未识别（紧凑无衬线，全大写，字距较紧）",
+     "网页本身几乎只有白、黑和红约 #E31C1C，外面的木架子是暖棕色"
+    ]
+   },
+   "id": "2026-12-02-04",
+   "embed_type": "x",
+   "url": "https://x.com/hridoycraftt/status/2127991492560240703",
+   "cover": "covers/2026-12-02/04.jpg"
+  },
+  {
+   "cat": "知识讲解 · MG",
+   "tags": [
+    "知识讲解",
+    "MG",
+    "3D质感"
+   ],
+   "title": "Something Is Very Wrong Inside Neptune",
+   "author": "Kurzgesagt – In a Nutshell",
+   "date": "YouTube 2026-12-01",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/watch?v=or7HNFrK3Lg"
+    ]
+   ],
+   "good": "原片约 14 分钟，只下载并抽帧了前 2 分钟。开头有一小段周边抽屉，很快进入太空：海王星带着细环和碎冰，一艘小飞船沿着顺光贴着球面飞。随后切进一层界面，标出气压，再把镜头送进风暴和一层半透明的大气剖面",
+   "borrow": "讲一颗行星的内部，先用一艘很小的飞船给出尺度，再切到带短标签的剖面。界面只在需要读数时出现，不要一直挡在画面上",
+   "embed": "https://www.youtube-nocookie.com/embed/or7HNFrK3Lg?playsinline=1&rel=0",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "原片约 840 秒，只取前 120 秒抽帧看过画面，后面没看，不写后半段节奏",
+     "字体未识别（圆角无衬线，界面标签偏他们一贯的说明体）",
+     "主色是海王星的蓝绿和青，碎冰偏亮青，强调光是一点黄橙"
+    ]
+   },
+   "id": "2026-12-02-05",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/watch?v=or7HNFrK3Lg",
+   "cover": "covers/2026-12-02/05.jpg"
+  },
+  {
+   "cat": "知识讲解 · 数据可视化",
+   "tags": [
+    "知识讲解",
+    "数据可视化",
+    "剪辑节奏"
+   ],
+   "title": "The Decay of the National Park Service",
+   "author": "Wendover Productions",
+   "date": "YouTube 2026-12-01",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 YouTube ↗",
+     "https://www.youtube.com/watch?v=uyCqyj-MDNg"
+    ]
+   ],
+   "good": "原片约 24 分 38 秒，只下载并抽帧了前 2 分钟。卫星地形上，大峡谷的轮廓被一条发光黄线描出来，中央弹出国家公园盾形标。后面切到山火实拍，再回到三维地形：两条路分别用红点和白点走出来，短标签写 NORTH KAIBAB TRAILHEAD 和 BRIGHT ANGEL TRAILHEAD",
+   "borrow": "讲一个地方发生了什么，先在三维地形上描出边界，再用一种颜色的虚线走出路线，名字做成短标签，用一根细线指到地点。不要把地名只写在字幕里",
+   "embed": "https://www.youtube-nocookie.com/embed/uyCqyj-MDNg?playsinline=1&rel=0",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "原片约 1478 秒，只取前 120 秒抽帧看过画面，后面没看，不写后半段节奏",
+     "盾形标上的 Welcome to 偏手写，地名标签是细无衬线，字体均未识别",
+     "地形是真实的沙土和灰绿，边界线是亮黄，两条步道是红和白，标签是深褐底白字"
+    ]
+   },
+   "id": "2026-12-02-06",
+   "embed_type": "youtube",
+   "url": "https://www.youtube.com/watch?v=uyCqyj-MDNg",
+   "cover": "covers/2026-12-02/06.jpg"
+  }
+ ],
+ "cut_title": "今天看过但没选",
+ "cut": [
+  {
+   "title": "Shape the World",
+   "author": "FutureDeluxe（ECD Will Mercer；客户 Lovable）",
+   "link": "https://vimeo.com/1249732113",
+   "why": "光学抽象和浅景深铺满全片，接近「不要在动画里滥用虚化」，可学的结构手法很少"
+  },
+  {
+   "title": "Daddy Yankee（Awwwards 12-01 当日最佳）",
+   "author": "Yes Chef Studio × Ravi Klaassens",
+   "link": "https://x.com/awwwards/status/2127690470054605303",
+   "why": "官方快剪只有 6 秒，云朵变成红人再切出大标题，可看的手法太短"
+  },
+  {
+   "title": "MUNCH — Visual Identity",
+   "author": "North Design Work",
+   "link": "https://x.com/motionimo/status/2127991269846581744",
+   "why": "是 2020 年的博物馆视觉识别被重新剪过，不是新作；今天新片已够，不拿来补课"
+  },
+  {
+   "title": "Newcastle United — New Club Crest",
+   "author": "FutureBrand",
+   "link": "https://x.com/motionimo/status/2127810300120318074",
+   "why": "转载是 320 宽的竖屏，很多接近全黑的画面，细节看不清"
+  },
+  {
+   "title": "Fanta — Brand Identity",
+   "author": "jones knowles ritchie（@jkrGlobal）",
+   "link": "https://x.com/motionimo/status/2127724217995002039",
+   "why": "色彩和口号铺得很满，不符合克制，也不是能直接借到讲解或片头里的手法"
+  },
+  {
+   "title": "Bucks Sauce",
+   "author": "Buzzworthy（@GetBuzzworthy）",
+   "link": "https://x.com/orpetron/status/2127771697214267737",
+   "why": "带 Orpetron 水印的产品站快剪，瓶子和水果的动效偏常规电商页"
+  },
+  {
+   "title": "Frances Willow",
+   "author": "Checo Cadena",
+   "link": "https://x.com/orpetron/status/2127771788117520819",
+   "why": "带水印的作品集快剪，主要是一棵柳树从白天转到夜里，手法单一"
+  },
+  {
+   "title": "video player details / AI for UI",
+   "author": "Emil Kowalski（@emilkowalski）",
+   "link": "https://x.com/emilkowalski/status/2127765095212052777",
+   "why": "是课程站点播放器的功能演示，画面几乎是静止的深色界面，动效很少"
+  },
+  {
+   "title": "How Is Jonathan SO OLD?!",
+   "author": "Cleo Abram",
+   "link": "https://www.youtube.com/watch?v=m098QCfId0w",
+   "why": "口播出镜加基因和寿命图解，画面能用，但近几日已连续推过 Cleo，今天知识讲解已有两条，不再加"
+  },
+  {
+   "title": "What is borderline personality disorder?",
+   "author": "TED-Ed（Anees Bahji）",
+   "link": "https://www.youtube.com/watch?v=o5S5YWSfoK4",
+   "why": "偏扁平的插画讲解，立体质感不够"
+  },
+  {
+   "title": "iPhone 18 Pro Max: Longest battery life ever in an iPhone",
+   "author": "Apple",
+   "link": "https://www.youtube.com/watch?v=K87v25BtHw4",
+   "why": "独眼怪兽角色广告，接近「不要精修 3D 卡通角色」，不是产品结构或转场能借的片子"
+  },
+  {
+   "title": "editions scrapbook: konami guitar",
+   "author": "jhey（@jh3yy）",
+   "link": "https://x.com/jh3yy/status/2127640345668448498",
+   "why": "作者标明是 editions scrapbook，把旧交互再剪了一遍，不是新作"
+  },
+  {
+   "title": "Somebody Still Has to Say “Cut!”",
+   "author": "Federico Masini / Motionographer 专栏",
+   "link": "https://motionographer.com/2026/12/01/somebody-still-has-to-say-cut/",
+   "why": "是关于 AI 与导演判断的文章，不是作品"
+  },
+  {
+   "title": "Tendril Alo Inhale / Exhale",
+   "author": "Tendril（Bureau Klaus Alman 等）",
+   "link": "https://tendril.studio/work/alo-handbag/",
+   "why": "手提包材质转场质感很好，但 LBB 标注发布于 2026-10-14，超过优先窗口，今天新片已够，不拿来补课"
+  }
+ ],
+ "deep": {
+  "kicker": "今日细拆 · 3D质感",
+  "toc": "细拆：Visual Tense 的 iPhone 17 Pro TNS——先给剪影，再让零件自己装回去，用透明外壳把内部露出来",
+  "title": "37 秒：不要一上来摆好整机。先让关键部件从暗里被光扫出来，零件自己滑进去，外壳变成可以看进去的玻璃",
+  "flag": "【看过视频】",
+  "lede": "今天周三，按轮换本该拆口播包装，但当天没有合格的口播包装作品（Cleo 的新竖屏仍是出镜讲解，不是包装手法；Fanta 宣传片又太花），改拆这条 37 秒的产品片。作者是首尔的 Kiseong Jeong（工作室 Tense / Visual Tense），配乐是巴黎的 Solter（Gaspard Caens），2026-12-01 发在 Vimeo，Stash 当天报道。这是个人研发，不是苹果官方广告。看片工具完整看完 37 秒，听不到声音，所以不写卡点。几乎没有字幕，字体未识别。",
+  "links": [
+   [
+    "看 Vimeo ↗",
+    "https://vimeo.com/1251585550"
+   ],
+   [
+    "Stash 报道 ↗",
+    "https://www.stashmedia.tv/suddenly-the-iphone-17-pro-feels-impossibly-cool/"
+   ]
+  ],
+  "blocks": [
+   {
+    "h": "结构（37 秒，时间点按画面节拍大约到秒）",
+    "ul": [
+     "0:00–0:01 开场。摄像头模组先是纯黑剪影，顶右的光慢慢扫过，磨砂背板和三颗镜头才显出来",
+     "0:01–0:05 稍俯视的内部。两把细螺丝刀从上方伸进来，屏蔽罩、板子等零件自己滑进去、卡住",
+     "0:05–0:07 一只白色机械臂带着运动模糊甩进画面，接一场摄像头内部的特写：黑色镜筒坐在浅色金属架里",
+     "0:07–0:14 上半截外壳变成很厚的透明壳，能直接看到里面的模组，机身轻轻一倾。随后两只红白相间的微型机械臂在轨道上点一下。再切到黑色背景上的透视机身，内部先是发白的 X 光，再溶成青铜和银色的零件，底是一条冷暖横条渐变",
+     "0:14–0:20 镜头贴着背板和闪光灯孔横滑，接着滑过深色金属内壳，最后对上单枚镜片的弧面，慢慢前推，反光顺着玻璃走",
+     "0:20–0:24 回到透明外壳：先是模组，再是下角的电池、马达和排线。镜头往上一甩",
+     "0:24–0:34 一只偏白的手从下方托住装好的整机；再切双手横握。然后在全黑底上，一道冷光从机身中腰扫过，镜头慢慢下移。最后是一张几乎静止的背面，背后有一滩冷光，镜头极慢后拉",
+     "0:34–0:37 背景光一下子关掉，切到黑底，中央留下白色苹果标志，停到结束"
+    ]
+   },
+   {
+    "h": "节奏",
+    "p": "一共 37 秒，大多镜头只有 1 到 3 秒，结构信息密度很高，但不赶。开头 1 秒只做一件事：让光把剪影变成物体。中间的装配和透视各用三四秒，够看清零件是怎么就位的。镜片微距大约 3 秒，是全片最慢的一次前推。结尾的手持和标志合计约 13 秒，把节奏从「看内部」收回「看整机」，再安静地停住。"
+   },
+   {
+    "h": "转场",
+    "p": "主转场是硬切，切点往往落在动作还没停的时候。有两处是用运动把两场粘住：0:05 机械臂甩过来的模糊，像一次甩镜，接到下一场特写；0:14 和 0:15 都是横向滑动，滑动中直接换成下一个材质。透视那场用了很短的溶解：发白的 X 光变成有颜色的金属。0:22 那一下往上甩，把内部特写送到手持。结尾不是淡出，是背后的光突然关掉，再硬切到标志。"
+   },
+   {
+    "h": "光、材质和立体感",
+    "ul": [
+     "几乎没有字幕。只有排线上极小的 Apple Inc. California 和 Assembled in China，字体未识别。结尾是白色苹果标志，不是字",
+     "颜色很克制：冷灰、白、黑。只有透视那一层出现虹彩和青铜、金色的零件。灯光是冷的、软的，像摄影棚，但大部分时候只用一个方向的顶光或侧光，把棱和孔扫出来",
+     "外壳是磨砂金属，光在上面是散的，没有高光爆点。透明壳很厚，像玻璃或聚碳酸酯。镜片是凸面玻璃，只有这一场用了明显的浅景深。其余镜头焦点都很深，内部零件是清晰的",
+     "没有粒子、没有镜头光斑堆砌。手是 CG 手，偏干净、理想化，但不是卡通角色"
+    ],
+    "chips": [
+     [
+      "#D8D9DC",
+      "磨砂背板浅灰"
+     ],
+     [
+      "#1A1A1A",
+      "镜筒和内部阴影"
+     ],
+     [
+      "#B8C4D4",
+      "冷色棚光"
+     ],
+     [
+      "#6B3A8C",
+      "透视里的虹彩紫"
+     ],
+     [
+      "#C4A36A",
+      "透视里的青铜"
+     ],
+     [
+      "#FFFFFF",
+      "结尾标志"
+     ]
+    ]
+   },
+   {
+    "h": "怎么复现，以及在鱼知道里怎么用",
+    "p": "不必做成这么精的手机模型。先记住三条：第一，开场先给剪影，让一道光慢慢扫过，物体再显形，不要第一帧就灯火通明。第二，讲解结构时让零件自己滑进去、卡住，两根细工具从画面外伸进来当「手」，比爆炸图一次性摊开更清楚。第三，找一场把外壳改成透明壳，只显示你要讲的那一层，其余可以隐掉。\n\n转场尽量用动作粘住：这一场还在横滑，下一场接着滑，只换材质；或者用一次很快的甩镜接特写。全片只用冷灰和一两个金属色，浅景深只留给一场微距。\n\n比如做一期新设备或配件测评的开头 8 到 10 秒：先给接口或摄像头一个暗剪影，光扫过以后切到零件装配（盖板、螺丝、芯片用简单几何块就行），再切一场透明外壳看内部，最后一只手或支架托住成品，停半秒再进正文。Three.js 或 Remotion 里，装配用按时间依次到位的位移，透明壳用玻璃材质，不要加粒子。"
+   }
+  ]
+ },
+ "date": "2026-12-02",
+ "kind": "daily",
+ "slug": "2026-12-02"
+}
