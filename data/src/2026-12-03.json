@@ -1,0 +1,337 @@
+{
+ "kicker": "审美日报",
+ "title": "2026-12-03 审美日报",
+ "flag": "【看过画面（抽帧）】",
+ "note": "今天周四，按轮换拆剪辑节奏与转场。新作里 Casa Momo 的官方快剪只有 8.8 秒，字不动、底下换照片的手法清楚，但不够拆。motionimo 今天转出来的 LALIGA 品牌片其实是 Gravita 2023 年的换标成片，不当新作，按【补课，2023】收进来细拆：色块字卡和实拍硬切。看片工具已完整看完 60 秒。国外信源扫过之后，合格新作 4 条，另补 1 条 2023 旧作，不够 10 条，不硬凑。点赞接口 429，评论没有新增，偏好.md 不用改。",
+ "sources": "X（@60fpsdesign、@jh3yy、@codrops、@awwwards、@greensock、@motionimo、@orpetron、@emilkowalski、@dom_meszaros、@raunofreiberg、@buck_design，以及 motion design / Three.js / kinetic typography / explainer / brand identity 关键词搜索）、Codrops、Awwwards、GSAP、Motionographer、Stash、Vimeo Staff Picks、It's Nice That、Typewolf、YouTube（Kurzgesagt、TED-Ed、Cleo Abram、Vox、Bloomberg、MKBHD、Johnny Harris、Wendover、Apple、3Blue1Brown 等）",
+ "items": [
+  {
+   "cat": "3D质感 · 字体版式",
+   "tags": [
+    "3D质感",
+    "字体版式",
+    "代码动画"
+   ],
+   "title": "Organic Growth: Borrowed Matter",
+   "author": "Danil Krivoruchko（Myshli）",
+   "date": "Vimeo / Stash 2026-12-02",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看 Vimeo ↗",
+     "https://vimeo.com/1247209191"
+    ],
+    [
+     "打开网站 ↗",
+     "https://borrowed-matter.myshli.com/"
+    ],
+    [
+     "Stash 报道 ↗",
+     "https://www.stashmedia.tv/get-lost-in-danil-krivoruchkos-new-organic-growth-borrowed-matter-project/"
+    ]
+   ],
+   "good": "163 秒。黑底上先出现一行拉开字距的 NEW YORK，再给出凉鞋、拍立得和物件网格。一座珊瑚一样的雕塑慢慢转出来，远看是一团，近看能认出玩具、路牌、碗。中间切到标本页，左边是照片，右边是重建出来的三维模型",
+   "borrow": "讲一组来路不同的东西，不要一上来摊成表格。先用一行小字点出地点，再给一座由物件长成的形体；要解释某一样时，才切到「照片对模型」的对照页",
+   "embed": "https://player.vimeo.com/video/1247209191",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "163 秒成片，按抽帧看过画面；完整交互请打开网站",
+     "标题 BORROWED MATTER 是紧排无衬线，地点和标注字距很开，字体未识别",
+     "底是纯黑，字是白或浅灰，物件本身带着一路收集来的颜色，没有另加装饰光斑"
+    ]
+   },
+   "id": "2026-12-03-01",
+   "embed_type": "vimeo",
+   "url": "https://vimeo.com/1247209191",
+   "cover": "covers/2026-12-03/01.jpg"
+  },
+  {
+   "cat": "代码动画 · 字体版式",
+   "tags": [
+    "代码动画",
+    "字体版式",
+    "3D质感"
+   ],
+   "title": "What the Rain Saw",
+   "author": "Canberk Polat（HOLM / @byHOLMstudio）",
+   "date": "Codrops 2026-12-02",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/codrops/status/2128126099510964708"
+    ],
+    [
+     "打开网站 ↗",
+     "https://whattherainsaw.byholm.co/"
+    ],
+    [
+     "Codrops 文章 ↗",
+     "https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/"
+    ]
+   ],
+   "good": "18.6 秒预览。城市被停在 21:47:03 的同一秒里，雨还在下。镜头从酒吧窗后的人，跟到红伞，再钻进地道、掠过屋顶。最后在夜景上叠出奶油色的手写标题 What the Rain Saw",
+   "borrow": "讲同一时刻里好几件并行的事，不要切来切去。把场景冻住，只让摄像机慢慢走；标题最后再落在已经看过的画面上，不要一开头就出片名",
+   "embed": "x:2128126099510964708",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "18.6 秒官方预览，按抽帧看过画面；完整交互请打开网站。用 Three.js 和 GLSL 做成实时油画",
+     "标题是手写感的展示体，奶油黄，字体未识别；作者名 Canberk Polat 用同一路字",
+     "主色是夜里的褐、灰蓝和窗灯的暖黄，只有一把红伞做强调"
+    ]
+   },
+   "id": "2026-12-03-02",
+   "embed_type": "x",
+   "url": "https://x.com/codrops/status/2128126099510964708",
+   "cover": "covers/2026-12-03/02.jpg"
+  },
+  {
+   "cat": "字体版式 · 转场",
+   "tags": [
+    "字体版式",
+    "转场",
+    "网页动效"
+   ],
+   "title": "Casa Momo（Awwwards 12-02 当日最佳）",
+   "author": "Lucas Roßmann / Nexene Studio",
+   "date": "Awwwards 2026-12-02",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/awwwards/status/2128052889679548439"
+    ],
+    [
+     "打开网站 ↗",
+     "https://www.casamomo.at"
+    ],
+    [
+     "工作室案例 ↗",
+     "https://nexene.at/en/projects/casa-momo"
+    ]
+   ],
+   "good": "8.8 秒官方快剪。深橄榄底上，CASA 和 MOMO 先错开来，再并成一行。随后这两个词留在画面左右，底下的照片自己换：敞篷车、拎箱子的人、室内的灯和沙发。字几乎不动，只换图",
+   "borrow": "站点或片头不要每次换图都把标题重新做一遍。把两个词固定在画面两侧，只让中间的照片切走。颜色只用一种深底和一种奶油色",
+   "embed": "x:2128052889679548439",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "8.8 秒官方快剪，按抽帧看过画面；完整交互请打开网站",
+     "CASA / MOMO 是衬线，字重较细，字体未识别",
+     "页面只用深橄榄约 #0E1201 和奶油色约 #FFF0CA，照片是暖的实拍"
+    ]
+   },
+   "id": "2026-12-03-03",
+   "embed_type": "x",
+   "url": "https://x.com/awwwards/status/2128052889679548439",
+   "cover": "covers/2026-12-03/03.jpg"
+  },
+  {
+   "cat": "UI动效",
+   "tags": [
+    "UI动效",
+    "转场"
+   ],
+   "title": "replay cards（Apple Music Replay '26）",
+   "author": "60fps（@60fpsdesign）记录的 Apple Music 界面",
+   "date": "X 2026-12-03",
+   "flag": "【看过画面（抽帧）】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/60fpsdesign/status/2128362231104672059"
+    ]
+   ],
+   "good": "9.8 秒。白底上只有一部手机，标题是 Share your year in music.。年度卡片从灰、红、蓝一张张滑过来，中间那张停住，上面是 Top Artist、专辑和 2026。卡片换了，标题一直在",
+   "borrow": "做一组回顾卡片，标题不要跟着每张卡一起消失。标题固定，只让下面的卡滑入滑出；一张卡用一种底色，不要在同一张上堆很多装饰",
+   "embed": "x:2128362231104672059",
+   "media": {
+    "ratio": "s",
+    "notes": [
+     "9.8 秒界面记录，按抽帧看过画面。原片右下角带 60fps 的 60 水印",
+     "界面字是无衬线，字体未识别，接近系统界面",
+     "手机外是白底，卡片是深红、黑和蓝"
+    ]
+   },
+   "id": "2026-12-03-04",
+   "embed_type": "x",
+   "url": "https://x.com/60fpsdesign/status/2128362231104672059",
+   "cover": "covers/2026-12-03/04.jpg"
+  },
+  {
+   "cat": "字体版式 · 剪辑节奏",
+   "tags": [
+    "字体版式",
+    "剪辑节奏",
+    "转场"
+   ],
+   "title": "LALIGA — Brand Identity（补课，2023）",
+   "author": "Grávita（策略 Picnic；客户 LALIGA）",
+   "date": "换标 2023-06；motionimo 2026-12-02 转载",
+   "flag": "【看过视频】",
+   "links": [
+    [
+     "看原帖 ↗",
+     "https://x.com/motionimo/status/2128228535588245664"
+    ],
+    [
+     "LALIGA 换标说明 ↗",
+     "https://www.laliga.com/noticias/laliga-inaugura-una-nueva-era-presenta-nuevo-posicionamiento-estrategico-y-marca-a-nivel-internacional"
+    ]
+   ],
+   "good": "60 秒成片，看片工具完整看完。这是 2023 年的换标片子，不是新作。灰、海军蓝和珊瑚红三种色块轮流铺满屏幕，上面只放一两个西班牙词。字卡往往只停半秒到一秒，再硬切进两三秒的球迷或进球，结尾停在 LA FUERZA DE NUESTRO FÚTBOL",
+   "borrow": "做一条气势够、又不花的片子：用三种颜色的满屏字卡当鼓点，实拍只在需要看见人的时候出现，而且要短。字本身几乎不用动画，节奏全靠切。下面有细拆",
+   "embed": "x:2128228535588245664",
+   "media": {
+    "ratio": "h",
+    "notes": [
+     "60 秒成片，看片工具完整看过；时间点按画面节拍大约到秒。看片工具听不到声音，不写音乐卡点",
+     "字体未识别（几何无衬线，有标准、极窄、极宽三种宽度，是他们的品牌字体）",
+     "主色只有浅灰、海军蓝和珊瑚红。实拍里的转播数据和拼贴段会冒出别的颜色，那两段反而显得乱"
+    ]
+   },
+   "id": "2026-12-03-05",
+   "embed_type": "x",
+   "url": "https://x.com/motionimo/status/2128228535588245664",
+   "cover": "covers/2026-12-03/05.jpg"
+  }
+ ],
+ "cut": [
+  {
+   "title": "BUCK Helps Spark Stop Scammers",
+   "author": "BUCK Sydney（ECD Gareth O'Brien；客户 Spark）",
+   "link": "https://vimeo.com/1252218823",
+   "why": "30 秒广告质感很好，紫漩涡切到手机也清楚，但主角是精修的卡通羊和狼，接近「不要精修 3D 卡通角色」"
+  },
+  {
+   "title": "stock picker interaction（Kuvera）",
+   "author": "60fps（@60fpsdesign）",
+   "link": "https://x.com/60fpsdesign/status/2128190829810618427",
+   "why": "只有 5 秒，股票图几乎不动，只是底部图标和卡片换品牌，手法偏薄"
+  },
+  {
+   "title": "UX Crunch（Orpetron 12-02 当日最佳）",
+   "author": "Format-3",
+   "link": "https://x.com/orpetron/status/2128145540097380444",
+   "why": "快剪带满屏 Orpetron 水印，彩块卡片也偏常见会议站点，今天已有更干净的 Casa Momo"
+  },
+  {
+   "title": "Creative Coding Showreel",
+   "author": "okazz（@okazz_）",
+   "link": "https://x.com/okazz_/status/2128143048689459340",
+   "why": "p5.js 小品剪在一起，单帧好看，但 50 秒里风格跳得太快，颜色也偏满，不是一条能直接借的完整手法"
+  },
+  {
+   "title": "Carlos Sainz’s F1 opening titles",
+   "author": "heyxdann",
+   "link": "https://x.com/heyxdann/status/2127768745154130327",
+   "why": "把往年车队片头剪成 9 秒回顾，不是新作；红光和霓虹也偏满"
+  },
+  {
+   "title": "split text flow",
+   "author": "yiannifive",
+   "link": "https://x.com/yiannifive/status/2127779355115815097",
+   "why": "右侧一直是 Unicorn Studio 的编辑器面板，是工具演示；字绕圈加色散，接近模板风"
+  },
+  {
+   "title": "selected trail micro animation（Aave）",
+   "author": "60fps（@60fpsdesign）",
+   "link": "https://x.com/60fpsdesign/status/2127334923082342551",
+   "why": "只有 4 秒，几乎是同一屏里选应用图标，手法太薄"
+  },
+  {
+   "title": "When the Sea Was Calm",
+   "author": "Vimeo Staff Picks（定格短片）",
+   "link": "https://vimeo.com/1244824326",
+   "why": "手工定格很精致，但是 18 分钟叙事短片；只看了前 2 分钟，对讲解和动效可借的手法不明确"
+  },
+  {
+   "title": "How to achieve a more plant-based future",
+   "author": "Vox",
+   "link": "https://www.youtube.com/watch?v=H3MyyZQ3SVo",
+   "why": "竖屏口播加关键词高亮，画面以出镜和资料画面为主，动效和转场没什么可借"
+  },
+  {
+   "title": "The three fruits puzzle",
+   "author": "3Blue1Brown",
+   "link": "https://www.youtube.com/watch?v=jDa0PE8k-5o",
+   "why": "YouTube 下载失败，且近期同作者的交叉熵讲解已被点踩，今天不补看"
+  }
+ ],
+ "deep": {
+  "kicker": "今日细拆 · 剪辑节奏与转场",
+  "toc": "细拆：LALIGA 2023 换标片——三种色块字卡当鼓点，实拍只停两三秒，字几乎不用动画",
+  "title": "60 秒：不要靠字自己飞。用灰、海军蓝和珊瑚红三种满屏字卡打节奏，实拍只在需要看见人的时候出现，而且要短",
+  "flag": "【看过视频】",
+  "lede": "今天周四，按轮换拆剪辑节奏与转场。当天新作里，Casa Momo 的字不动、换照片是对的，但官方快剪只有 8.8 秒，不够拆。motionimo 今天转出来的这条 LALIGA 品牌片，其实是 2023 年 6 月 Gravita（策略是 Picnic）的换标成片，所以按【补课，2023】收，不当新作。看片工具完整看完 60 秒，听不到声音，所以不写音乐卡点。字体未识别，是他们自己的几何无衬线，有标准、极窄、极宽三种宽度。",
+  "links": [
+   [
+    "看原帖 ↗",
+    "https://x.com/motionimo/status/2128228535588245664"
+   ],
+   [
+    "LALIGA 换标说明 ↗",
+    "https://www.laliga.com/noticias/laliga-inaugura-una-nueva-era-presenta-nuevo-posicionamiento-estrategico-y-marca-a-nivel-internacional"
+   ]
+  ],
+  "blocks": [
+   {
+    "h": "结构（60 秒，时间点按画面节拍大约到秒）",
+    "ul": [
+     "0:00–0:04 开场全是字卡。先是浅灰底上海军蓝的 SOMOS，再切到海军蓝底上白字，LEGADO、ESPECTÁCULO、FAIRPLAY、TECNOLOGÍA、TALENTO 从上往下叠出来，大约 1 秒内排完。接着红底白字 SOMOS FUTURO，停约 1 秒",
+     "0:04–0:08 灰底 DE LO QUE，随即硬切进约 2 秒的球迷欢呼",
+     "0:09–0:15 拿字体宽度做文章：先很快闪过 Liga / EN / LaLig 和 ayúsculas，再连续三张 LALIGA——标准宽度、极窄、极宽。极宽那一张是少数几次字自己动，从右往左滑过",
+     "0:16–0:24 实拍拼贴（紫红色块框住庆祝镜头）之后，又是一串短字卡：HOY、EL ORGULLO、DE ESTAR、QUE NOS HACE，每张大约半秒。再切约 2 秒街边踢球，镜头带一点运动模糊",
+     "0:25–0:37 PALABRA 之后，GOOOOL 直接盖在球员喊叫的实拍上；再是 UNA ACTITUD GANADORA，和一句 PORQUE HOY / NUESTRO FÚTBOL。0:32 起大约 5 秒是比赛转播画面，上面叠了三维球场网格和概率数字，是全片最满的一段",
+     "0:38–0:47 字卡和实拍继续交替。VALORES、ESPECTÁCULO 会盖在球迷画面上。0:47 海军蓝底上第一次单独放出新的 LL 标志",
+     "0:48–0:53 三名球员滑跪庆祝，白色 LL 跟着身体的角度缩放、旋转，像贴在动作上。随后约 2 秒是海报、色票、字体样本的极快拼贴，有一点像作品集展示页",
+     "0:54–1:00 LL 标志切到 EA SPORTS 标志。一条白色弧线把画面擦成珊瑚红，白字 LA FUERZA DE NUESTRO FÚTBOL 出现，静止停到结束，大约 4 到 5 秒"
+    ]
+   },
+   {
+    "h": "节奏",
+    "p": "字卡大多只有半秒到一秒，像打鼓，不让人把整句读完才切。实拍反而更长，大约 2 到 5 秒，给人看脸和动作的时间。全片就是「快字卡 / 短实拍」来回切换。结尾那 4 到 5 秒是唯一一次真正的停住，把口号留下。中间 0:32 那 5 秒转播数据和 0:51 的拼贴偏赶，也是全片最不像「克制」的两段。"
+   },
+   {
+    "h": "转场",
+    "p": "主转场就是硬切。字卡和字卡之间几乎没有淡入淡出，也没有弹跳。例外只有三处：开场那一列词是往下叠出来的；0:13 极宽的 LALIGA 是横向滑过；0:48 的 LL 标志跟滑跪的动作对上位置。结尾不是淡出，是一条白弧把画面擦成红底，再让字出现、停住。实拍和字卡相接时，常常切在欢呼或滑跪还没停的时候。"
+   },
+   {
+    "h": "字体、颜色和立体感",
+    "ul": [
+     "字几乎全是西班牙文大写，居中放在满屏色块上。只有少数几次盖在实拍上，比如 GOOOOL 和 VALORES。0:09 那一下拿大小写做了个小游戏，很快就过去",
+     "颜色很严：浅灰、海军蓝、珊瑚红。常见搭配是海军蓝字配灰底、白字配海军蓝底、白字配红底。转播数据和拼贴里才会冒出紫、绿、亮蓝，那两段也是全片最花的地方",
+     "字体未识别。它是几何、笔画均匀的无衬线，故意展示三种宽度：标准、极窄、极宽。没有斜体",
+     "立体感不靠光影，靠色块的面积和实拍的动作。标志那一场，LL 跟着滑跪走，是全片唯一一次让图形贴在身体上"
+    ],
+    "chips": [
+     [
+      "#E8E4DE",
+      "浅灰底"
+     ],
+     [
+      "#0B1C3A",
+      "海军蓝"
+     ],
+     [
+      "#F0423A",
+      "珊瑚红"
+     ],
+     [
+      "#FFFFFF",
+      "白字和结尾弧线"
+     ]
+    ]
+   },
+   {
+    "h": "怎么复现，以及在鱼知道里怎么用",
+    "p": "不必做足球片，也借用不到他们的品牌字体。先记住三条。第一，先定三种颜色，字卡只在这三种底上切换，不要每句换一套配色。第二，字本身可以完全不动，节奏全靠硬切；一张字卡半秒到一秒就够，句子不要写长。第三，实拍只在需要看见人的反应时出现，切在动作还没停的时候，再立刻回到字卡。\n\n结尾不要淡出。用一个简单的色块把画面盖住，留下一句口号，停 3 到 5 秒。中间不要突然插入数据界面或作品集拼贴，那会把刚刚建立的节奏打乱。\n\n比如做一期工具对比或年度盘点的 10 到 15 秒开头：先用深底浅字切出三个短词（快、准、能复现），再硬切 2 秒真实操作画面，再切回一句结论，最后停在标题上。Remotion 里就是一组满屏色块加居中大写，按时间硬切，不要给字加弹跳和淡入。"
+   }
+  ]
+ },
+ "date": "2026-12-03",
+ "kind": "daily",
+ "slug": "2026-12-03"
+}

@@ -5284,5 +5284,84 @@
    "剪辑节奏"
   ],
   "cat": "知识讲解 · 数据可视化"
+ },
+ {
+  "id": "2026-12-03-01",
+  "date": "2026-12-03",
+  "kind": "daily",
+  "report": "reports/2026-12-03.html#i1",
+  "title": "Organic Growth: Borrowed Matter",
+  "author": "Danil Krivoruchko（Myshli）",
+  "url": "https://vimeo.com/1247209191",
+  "embed": "https://player.vimeo.com/video/1247209191",
+  "tags": [
+   "3D质感",
+   "字体版式",
+   "代码动画"
+  ],
+  "cat": "3D质感 · 字体版式"
+ },
+ {
+  "id": "2026-12-03-02",
+  "date": "2026-12-03",
+  "kind": "daily",
+  "report": "reports/2026-12-03.html#i2",
+  "title": "What the Rain Saw",
+  "author": "Canberk Polat（HOLM / @byHOLMstudio）",
+  "url": "https://x.com/codrops/status/2128126099510964708",
+  "embed": "x:2128126099510964708",
+  "tags": [
+   "代码动画",
+   "字体版式",
+   "3D质感"
+  ],
+  "cat": "代码动画 · 字体版式"
+ },
+ {
+  "id": "2026-12-03-03",
+  "date": "2026-12-03",
+  "kind": "daily",
+  "report": "reports/2026-12-03.html#i3",
+  "title": "Casa Momo（Awwwards 12-02 当日最佳）",
+  "author": "Lucas Roßmann / Nexene Studio",
+  "url": "https://x.com/awwwards/status/2128052889679548439",
+  "embed": "x:2128052889679548439",
+  "tags": [
+   "字体版式",
+   "转场",
+   "网页动效"
+  ],
+  "cat": "字体版式 · 转场"
+ },
+ {
+  "id": "2026-12-03-04",
+  "date": "2026-12-03",
+  "kind": "daily",
+  "report": "reports/2026-12-03.html#i4",
+  "title": "replay cards（Apple Music Replay '26）",
+  "author": "60fps（@60fpsdesign）记录的 Apple Music 界面",
+  "url": "https://x.com/60fpsdesign/status/2128362231104672059",
+  "embed": "x:2128362231104672059",
+  "tags": [
+   "UI动效",
+   "转场"
+  ],
+  "cat": "UI动效"
+ },
+ {
+  "id": "2026-12-03-05",
+  "date": "2026-12-03",
+  "kind": "daily",
+  "report": "reports/2026-12-03.html#i5",
+  "title": "LALIGA — Brand Identity（补课，2023）",
+  "author": "Grávita（策略 Picnic；客户 LALIGA）",
+  "url": "https://x.com/motionimo/status/2128228535588245664",
+  "embed": "x:2128228535588245664",
+  "tags": [
+   "字体版式",
+   "剪辑节奏",
+   "转场"
+  ],
+  "cat": "字体版式 · 剪辑节奏"
  }
 ]
